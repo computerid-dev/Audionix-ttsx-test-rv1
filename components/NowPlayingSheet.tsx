@@ -42,7 +42,7 @@ import { useMusic } from './MusicProvider';
 import { PlayerBackground } from './PlayerBackground';
 import { PlayerSlider } from './PlayerSlider';
 import { SyncedLyricsView } from './SyncedLyricsView';
-import { formatDuration } from '@/lib/metrolist/lyrics';
+import { formatDuration } from '@/lib/core/lyrics';
 import { cn } from '@/lib/utils';
 
 const SPEED_OPTIONS = [0.5, 0.75, 1, 1.25, 1.5, 2];
@@ -202,8 +202,8 @@ export function NowPlayingSheet() {
                     toggleBackgroundPopup();
                     setIsNowPlayingOpen(false);
                   }}
-                  aria-label="Pop out Dynamic Island"
-                  title="Pop out Dynamic Island for background play"
+                  aria-label="Pop out Pop-out Player"
+                  title="Pop out Pop-out Player for background play"
                   className={cn(
                     'w-10 h-10 sm:w-11 sm:h-11 shrink-0 flex items-center justify-center rounded-full transition-colors',
                     popupMode !== 'off'
@@ -333,7 +333,7 @@ export function NowPlayingSheet() {
                         type="button"
                         onClick={() => toggleLike(currentTrack)}
                         aria-label={liked ? 'Unlike track' : 'Like track'}
-                        className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full metro-surface hover:scale-105 transition-transform"
+                        className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full ax-surface hover:scale-105 transition-transform"
                       >
                         <Heart
                           className={`w-5 h-5 ${
@@ -348,7 +348,7 @@ export function NowPlayingSheet() {
                         type="button"
                         onClick={() => openPlaylistPicker(currentTrack)}
                         aria-label="Add current track to playlist"
-                        className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full metro-surface text-slate-600 dark:text-slate-300 hover:scale-105 transition-transform"
+                        className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full ax-surface text-slate-600 dark:text-slate-300 hover:scale-105 transition-transform"
                       >
                         <ListPlus className="w-5 h-5" />
                       </button>
@@ -415,7 +415,7 @@ export function NowPlayingSheet() {
                                   : 1,
                           }}
                           transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-                          className="h-full basis-0 min-w-[60px] flex items-center justify-center rounded-[22px] metro-surface text-slate-800 dark:text-white hover:brightness-110 active:brightness-95 transition-colors"
+                          className="h-full basis-0 min-w-[60px] flex items-center justify-center rounded-[22px] ax-surface text-slate-800 dark:text-white hover:brightness-110 active:brightness-95 transition-colors"
                         >
                           <SkipBack className="w-6 h-6 fill-current" />
                         </motion.button>
@@ -464,7 +464,7 @@ export function NowPlayingSheet() {
                                   : 1,
                           }}
                           transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-                          className="h-full basis-0 min-w-[60px] flex items-center justify-center rounded-[22px] metro-surface text-slate-800 dark:text-white hover:brightness-110 active:brightness-95 transition-colors"
+                          className="h-full basis-0 min-w-[60px] flex items-center justify-center rounded-[22px] ax-surface text-slate-800 dark:text-white hover:brightness-110 active:brightness-95 transition-colors"
                         >
                           <SkipForward className="w-6 h-6 fill-current" />
                         </motion.button>
@@ -617,7 +617,7 @@ export function NowPlayingSheet() {
                       <button
                         type="button"
                         onClick={() => void startRadio(currentTrack)}
-                        className="h-9 px-3 rounded-xl metro-surface text-xs font-medium text-slate-700 dark:text-slate-200 hover:text-[var(--m3-primary)] flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+                        className="h-9 px-3 rounded-xl ax-surface text-xs font-medium text-slate-700 dark:text-slate-200 hover:text-[var(--m3-primary)] flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
                       >
                         <Radio className="w-3.5 h-3.5 text-[var(--m3-primary)]" />
                         <span>Radio</span>
@@ -633,7 +633,7 @@ export function NowPlayingSheet() {
                           (settings.equalizerPreset && settings.equalizerPreset !== 'FLAT') ||
                             settings.bassBoostEnabled
                             ? 'bg-[var(--m3-primary-soft)] text-[var(--m3-primary)]'
-                            : 'metro-surface text-slate-700 dark:text-slate-200 hover:text-[var(--m3-primary)]'
+                            : 'ax-surface text-slate-700 dark:text-slate-200 hover:text-[var(--m3-primary)]'
                         )}
                       >
                         <Sliders className="w-3.5 h-3.5" />
@@ -651,7 +651,7 @@ export function NowPlayingSheet() {
                           'h-9 px-3 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0',
                           sleepTimerMinutes !== null || sleepTimerEndOfTrack
                             ? 'bg-[var(--m3-primary-soft)] text-[var(--m3-primary)]'
-                            : 'metro-surface text-slate-700 dark:text-slate-200 hover:text-[var(--m3-primary)]'
+                            : 'ax-surface text-slate-700 dark:text-slate-200 hover:text-[var(--m3-primary)]'
                         )}
                       >
                         <Clock className="w-3.5 h-3.5" />
@@ -670,7 +670,7 @@ export function NowPlayingSheet() {
                         onChange={(e) =>
                           updateSettings({ playbackRate: Number(e.target.value) })
                         }
-                        className="h-9 px-2.5 rounded-xl metro-surface text-xs font-mono-nums font-medium text-slate-700 dark:text-slate-200 focus:outline-none"
+                        className="h-9 px-2.5 rounded-xl ax-surface text-xs font-mono-nums font-medium text-slate-700 dark:text-slate-200 focus:outline-none"
                       >
                         {SPEED_OPTIONS.map((rate) => (
                           <option
@@ -710,7 +710,7 @@ export function NowPlayingSheet() {
                     type="button"
                     onClick={() => setShareLyricsOpen(true)}
                     data-testid="open-lyrics-share-btn"
-                    className="h-10 px-3.5 rounded-full metro-surface text-xs font-semibold text-slate-800 dark:text-white hover:text-[var(--m3-primary)] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+                    className="h-10 px-3.5 rounded-full ax-surface text-xs font-semibold text-slate-800 dark:text-white hover:text-[var(--m3-primary)] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
                   >
                     <Share2 className="w-3.5 h-3.5 text-[var(--m3-primary)]" />
                     <span>Share Card</span>
@@ -754,7 +754,7 @@ export function NowPlayingSheet() {
                     showOffsetBar={true}
                   />
                 ) : lyrics?.plainText ? (
-                  <div className="flex-1 overflow-y-auto py-4 px-4 rounded-3xl metro-surface">
+                  <div className="flex-1 overflow-y-auto py-4 px-4 rounded-3xl ax-surface">
                     <pre
                       className={cn(
                         'whitespace-pre-wrap font-sans text-slate-700 dark:text-slate-200',
@@ -803,7 +803,7 @@ export function NowPlayingSheet() {
                   <button
                     type="button"
                     onClick={() => void startRadio(currentTrack)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl metro-surface text-xs font-medium text-slate-800 dark:text-white hover:text-[var(--m3-primary)] transition-colors whitespace-nowrap shrink-0"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl ax-surface text-xs font-medium text-slate-800 dark:text-white hover:text-[var(--m3-primary)] transition-colors whitespace-nowrap shrink-0"
                   >
                     <Radio className="w-3.5 h-3.5 text-[var(--m3-primary)]" />
                     <span>Refresh Radio</span>
@@ -820,7 +820,7 @@ export function NowPlayingSheet() {
                     placeholder="Filter tracks in queue..."
                     aria-label="Filter queue"
                     data-testid="queue-search-input"
-                    className="w-full h-10 pl-10 pr-9 rounded-2xl metro-surface text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--m3-ring)]"
+                    className="w-full h-10 pl-10 pr-9 rounded-2xl ax-surface text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--m3-ring)]"
                   />
                   {queueFilter && (
                     <button
@@ -854,7 +854,7 @@ export function NowPlayingSheet() {
                             'flex items-center gap-3 p-2.5 rounded-2xl transition-colors',
                             isCurrent
                               ? 'bg-[var(--m3-primary-soft)] border border-[var(--m3-ring)]'
-                              : 'metro-surface'
+                              : 'ax-surface'
                           )}
                         >
                           <button
