@@ -8,7 +8,7 @@
     --font-body: var(--font-roboto), system-ui, sans-serif;
     --font-mono: var(--font-roboto), system-ui, sans-serif;
 
-    /* Default Metrolist Material 3 Light Tokens */
+    /* Default Audionix Material 3 Light Tokens */
     --m3-bg: #F7F8FC;
     --m3-surface: #FFFFFF;
     --m3-surface-high: #EDF0F7;
@@ -26,7 +26,7 @@
 
   .dark {
     color-scheme: dark;
-    /* Default Metrolist Material 3 Dark Tonal Tokens */
+    /* Default Audionix Material 3 Dark Tonal Tokens */
     --m3-bg: #111216;
     --m3-surface: #1A1B20;
     --m3-surface-high: #23252C;
@@ -43,7 +43,7 @@
   }
 
   .dark.pure-black {
-    /* Metrolist AMOLED Pure Black Overrides */
+    /* Audionix AMOLED Pure Black Overrides */
     --m3-bg: #000000;
     --m3-surface: #0C0C0F;
     --m3-surface-high: #16161B;
@@ -71,18 +71,18 @@
   }
 }
 
-/* Lightweight Solid Metrolist Material 3 Surfaces (Zero backdrop-filter for 60fps mobile scrolling) */
-.metro-surface {
+/* Lightweight Solid Audionix Material 3 Surfaces (Zero backdrop-filter for 60fps mobile scrolling) */
+.ax-surface {
   background-color: var(--m3-surface);
   border: 1px solid var(--m3-border);
 }
 
-.metro-surface-high {
+.ax-surface-high {
   background-color: var(--m3-surface-high);
   border: 1px solid var(--m3-border);
 }
 
-/* Selective iOS 27 Liquid Glass — Reserved ONLY for key floating surfaces (MiniPlayer, Desktop Sidebar, Popovers) */
+/* Selective Crystal Glass — Reserved ONLY for key floating surfaces (MiniPlayer, Desktop Sidebar, Popovers) */
 .liquid-glass {
   background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(14px) saturate(160%);
@@ -129,8 +129,8 @@
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-/* iPhone 17 / 18 Dynamic Island Obsidian Liquid Glass */
-.dynamic-island-glass {
+/* Pop-out Player Obsidian Crystal Glass */
+.popout-surface {
   background: rgba(11, 12, 16, 0.90);
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
@@ -140,8 +140,8 @@
     0 12px 32px -8px rgba(0, 0, 0, 0.55);
 }
 
-/* Apple Music iOS 27 Floating Liquid Glass — Ultra-clear crystal optical glass */
-.ios27-liquid-glass {
+/* Floating Crystal Glass — Ultra-clear crystal optical glass */
+.crystal-surface {
   background-color: rgba(255, 255, 255, 0.28);
   background-image: linear-gradient(
     180deg,
@@ -160,7 +160,7 @@
     0 2px 8px -3px rgba(15, 23, 42, 0.10);
 }
 
-.dark .ios27-liquid-glass {
+.dark .crystal-surface {
   background-color: rgba(16, 18, 22, 0.24);
   background-image: linear-gradient(
     180deg,
@@ -179,7 +179,7 @@
     0 2px 10px -4px rgba(0, 0, 0, 0.34);
 }
 
-.ios27-liquid-glass-orb {
+.crystal-surface-orb {
   background-color: rgba(255, 255, 255, 0.30);
   background-image: radial-gradient(
     circle at 30% 16%,
@@ -197,7 +197,7 @@
     0 10px 24px -8px rgba(15, 23, 42, 0.20);
 }
 
-.dark .ios27-liquid-glass-orb {
+.dark .crystal-surface-orb {
   background-color: rgba(16, 18, 22, 0.28);
   background-image: radial-gradient(
     circle at 30% 16%,
@@ -245,7 +245,7 @@
     0 3px 10px -4px rgba(0, 0, 0, 0.28);
 }
 
-/* Interactive Draggable Apple Music iOS 27 Prismatic Liquid Glass Droplet (crystal center, chromatic rim) */
+/* Interactive Draggable Prismatic Crystal Glass Droplet (crystal center, chromatic rim) */
 .ios27-liquid-droplet-dragging {
   background-color: rgba(255, 255, 255, 0.06);
   background-image:
@@ -399,7 +399,7 @@
   background-color: rgba(255, 255, 255, 0.08);
 }
 
-/* Dynamic Island Equalizer Bars (Compositor-only scaleY) */
+/* Pop-out Player Equalizer Bars (Compositor-only scaleY) */
 @keyframes islandEqBounce {
   0%, 100% {
     transform: scaleY(0.32);
@@ -434,7 +434,7 @@
   scrollbar-width: none;
 }
 
-/* Metrolist-style Now Playing Background Animations (Compositor-only transforms) */
+/* Audionix-style Now Playing Background Animations (Compositor-only transforms) */
 @keyframes playerGradientShift {
   0%, 100% {
     transform: translate3d(0%, 0%, 0) scale(1);
