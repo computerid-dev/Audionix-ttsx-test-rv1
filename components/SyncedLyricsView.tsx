@@ -7,12 +7,12 @@ import {
   computeProgressiveBlurPx,
   computeWordAnimationFrame,
   findActiveLyricIndexWithOffset,
-} from '@/lib/metrolist/lyricsEngine';
+} from '@/lib/core/lyricsEngine';
 import type {
   LyricLine,
   LyricsAnimationStyle,
   LyricsTextPosition,
-} from '@/lib/metrolist/types';
+} from '@/lib/core/types';
 import { cn } from '@/lib/utils';
 
 export interface SyncedLyricsViewProps {
@@ -48,8 +48,7 @@ const TEXT_ALIGN_ONLY: Record<LyricsTextPosition, string> = {
 };
 
 /**
- * Full word-level synced lyrics renderer matching Metrolist's 5 official styles
- * (APPLE, BRACCATO, EXPRESSIVE, SIMPLE, NONE), smooth 60fps interpolated playhead,
+ * (SMOOTH, WAVE, BOUNCE, PLAIN, NONE), smooth 60fps interpolated playhead,
  * progressive depth-of-field blur (auto-clearing on manual scroll), alignment,
  * tap-to-seek, auto-scroll with Resume Sync pill, and live ±100ms timing offset.
  */
@@ -159,7 +158,6 @@ export function SyncedLyricsView({
     if (manualScrollTimerRef.current) {
       window.clearTimeout(manualScrollTimerRef.current);
     }
-    // Automatically resume sync after 4.5s of scroll inactivity (Metrolist pattern)
     manualScrollTimerRef.current = window.setTimeout(() => {
       setIsManualScrolling(false);
     }, 4500);
@@ -189,10 +187,10 @@ export function SyncedLyricsView({
       data-lyrics-align={textPosition}
       className="relative flex-1 min-h-0 flex flex-col"
     >
-      {/* Inline Timing Offset Bar (Metrolist ±100ms live sync adjuster) */}
+      {/* Inline Timing Offset Bar (Audionix ±100ms live sync adjuster) */}
       {showOffsetBar && onOffsetChange && (
         <div className="shrink-0 flex items-center justify-center gap-2 pb-2.5">
-          <div className="inline-flex items-center gap-1 px-2 py-1 rounded-full metro-surface text-xs">
+          <div className="inline-flex items-center gap-1 px-2 py-1 rounded-full ax-surface text-xs">
             <span className="pl-1.5 pr-1 text-[11px] font-medium opacity-65">
               Sync
             </span>
@@ -369,7 +367,6 @@ export function SyncedLyricsView({
 
 /**
  * Interactive 12-second looping live lyrics preview card rendered inside Settings -> Lyrics
- * (ported from Metrolist's `LyricsSettingsPreview.kt`) so every style, alignment,
  * font size, line spacing, and progressive blur change is immediately visible live.
  */
 const DEMO_PREVIEW_LINES: LyricLine[] = [
