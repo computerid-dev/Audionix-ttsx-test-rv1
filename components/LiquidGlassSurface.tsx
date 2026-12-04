@@ -198,7 +198,6 @@ export function registerLiquidGlassFilter(
 
 /**
  * Persistent off-screen `<svg>` `<defs>` host rendered once at the dock / MiniPlayer root.
- * Keeps all compiled kube.io SVG refraction filters alive across scroll morphs and tab switches.
  * Unmounts cleanly when the user switches to `Default` mode in Settings.
  */
 export function LiquidGlassFilterDefs() {
@@ -306,7 +305,6 @@ interface LiquidGlassBackdropLayerProps {
 }
 
 /**
- * Pure optical backdrop layer implementing the kube.io CSS + SVG Liquid Glass
  * refraction pipeline (`feGaussianBlur` -> `feDisplacementMap` -> `feColorMatrix`
  * saturate -> directional `feImage` specular rim -> `feBlend`) via
  * `backdrop-filter: url(#filterId)`.
@@ -396,10 +394,10 @@ export function LiquidGlassBackdropLayer({
 
   const fallbackClass =
     preset === 'orb'
-      ? 'ios27-liquid-glass-orb'
+      ? 'crystal-surface-orb'
       : preset === 'droplet'
         ? 'ios27-liquid-droplet-dragging'
-        : 'ios27-liquid-glass';
+        : 'crystal-surface';
 
   const svgActiveClass =
     preset === 'orb'
