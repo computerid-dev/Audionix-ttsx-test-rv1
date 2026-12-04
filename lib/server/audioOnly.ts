@@ -1,5 +1,5 @@
 import type YTMusic from 'ytmusic-api';
-import type { HomeShelf, HomeShelfItem, Track } from '@/lib/metrolist/types';
+import type { HomeShelf, HomeShelfItem, Track } from '@/lib/core/types';
 import { normalizeSong } from '@/lib/server/ytmusic';
 
 /**
