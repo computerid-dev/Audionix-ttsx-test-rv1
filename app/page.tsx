@@ -2,9 +2,10 @@
 
 import React from 'react';
 import { ChartsView } from '@/components/ChartsView';
+import { DesktopNav } from '@/components/DesktopNav';
 import { DetailView } from '@/components/DetailView';
-import { DynamicIsland } from '@/components/DynamicIsland';
-import { DynamicIslandPopup } from '@/components/DynamicIslandPopup';
+import { PopoutPill } from '@/components/PopoutPill';
+import { PopoutPlayer } from '@/components/PopoutPlayer';
 import { HomeView } from '@/components/HomeView';
 import { LibraryView } from '@/components/LibraryView';
 import { LiquidGlassFilterDefs } from '@/components/LiquidGlassSurface';
@@ -15,7 +16,7 @@ import { NowPlayingSheet } from '@/components/NowPlayingSheet';
 import { PlaylistPickerModal } from '@/components/PlaylistPickerModal';
 import { SearchView } from '@/components/SearchView';
 import { SettingsView } from '@/components/SettingsView';
-import { Sidebar } from '@/components/Sidebar';
+
 
 function AudionixShell() {
   const {
@@ -29,7 +30,7 @@ function AudionixShell() {
   } = useMusic();
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col lg:flex-row relative bg-[var(--m3-bg)] transition-colors duration-200">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col relative bg-[var(--m3-bg)] transition-colors duration-200">
       {settings.designStyle === 'liquid-glass' && <LiquidGlassFilterDefs />}
       {/* In-Viewport Non-Occluded Video Stage for YouTube IFrame Player API (prevents Android Chrome offscreen iframe audio suspension) */}
       <div
@@ -43,17 +44,17 @@ function AudionixShell() {
         <div ref={ytContainerRef} className="w-full h-full" />
       </div>
 
-      {/* iPhone 17 / 18 Dynamic Island & Background Popup Engine */}
-      <DynamicIsland />
-      <DynamicIslandPopup />
+      {/* Pop-out Player & Background Popup Engine */}
+      <PopoutPill />
+      <PopoutPlayer />
 
-      <Sidebar />
+      <DesktopNav />
 
       <div className="flex-1 min-w-0 flex flex-col">
         <MobileTopBar />
 
         <main
-          className={`flex-1 px-4 sm:px-8 pt-5 lg:pt-14 max-w-7xl w-full mx-auto pb-[calc(10rem+env(safe-area-inset-bottom))] ${
+          className={`flex-1 px-4 sm:px-8 pt-5 lg:pt-8 max-w-7xl w-full mx-auto pb-[calc(10rem+env(safe-area-inset-bottom))] ${
             currentTrack ? 'lg:pb-32' : 'lg:pb-14'
           }`}
         >
