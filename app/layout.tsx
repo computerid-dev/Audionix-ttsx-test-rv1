@@ -1,7 +1,8 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
 import './designs.css';
+import { PwaRegister } from '@/components/PwaRegister';
 
 const roboto = localFont({
   src: './fonts/Roboto-Variable.woff2',
@@ -11,7 +12,27 @@ const roboto = localFont({
   display: 'swap',
 });
 
+export const viewport: Viewport = {
+  themeColor: '#080808',
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
+
 export const metadata: Metadata = {
+  applicationName: 'Audionix',
+  authors: [{ name: 'Nugroho Yuli Rahmadhani' }],
+  creator: 'Nugroho Yuli Rahmadhani',
+  publisher: 'Nugroho Yuli Rahmadhani',
+  generator: 'Audionix 1.5.0',
+  icons: {
+    icon: [
+      { url: '/icons/icon.svg', type: 'image/svg+xml' },
+      { url: '/icons/favicon-48.png', sizes: '48x48', type: 'image/png' },
+    ],
+    apple: '/icons/apple-touch-icon.png',
+  },
+  appleWebApp: { capable: true, title: 'Audionix', statusBarStyle: 'black-translucent' },
   title: 'Audionix — Music Player',
   description:
     'Pemutar musik web berbasis YouTube Music dengan lirik sinkron, empat pilihan desain, dan hanya lagu versi audio (bukan video musik).',
@@ -46,6 +67,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         {children}
+        <PwaRegister />
       </body>
     </html>
   );
