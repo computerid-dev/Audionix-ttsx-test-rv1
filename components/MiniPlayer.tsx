@@ -13,7 +13,7 @@ import {
 import { ArtworkImage } from './ArtworkImage';
 import { LiquidGlassBackdropLayer } from './LiquidGlassSurface';
 import { useMusic } from './MusicProvider';
-import { formatDuration } from '@/lib/metrolist/lyrics';
+import { formatDuration } from '@/lib/core/lyrics';
 
 export function MiniPlayer() {
   const {
@@ -46,7 +46,7 @@ export function MiniPlayer() {
           className={`relative overflow-hidden px-3.5 py-2 flex items-center gap-3 ${
             isLiquidGlass
               ? 'rounded-full'
-              : 'rounded-[22px] metro-surface shadow-xl'
+              : 'rounded-[22px] ax-surface shadow-xl'
           }`}
         >
           {isLiquidGlass && (
@@ -137,10 +137,10 @@ export function MiniPlayer() {
               onClick={toggleBackgroundPopup}
               aria-label={
                 popupMode === 'off'
-                  ? 'Pop out Dynamic Island'
-                  : 'Close Dynamic Island popup'
+                  ? 'Pop out Pop-out Player'
+                  : 'Close Pop-out Player popup'
               }
-              title="Dynamic Island Background Popup"
+              title="Pop-out Player Background Popup"
               className={`min-h-[40px] min-w-[40px] flex items-center justify-center rounded-full transition-colors ${
                 popupMode !== 'off'
                   ? 'text-[var(--m3-primary)] bg-[var(--m3-primary-soft)]'
