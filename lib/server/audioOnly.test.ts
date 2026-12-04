@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import type { Track } from '../metrolist/types';
+import type { Track } from '../core/types';
 import { classifyTrack, hasLyricOrAudioHint } from './audioOnly';
 
 const VIDEO_FRAME = 'https://i.ytimg.com/vi/abc/hqdefault.jpg';
