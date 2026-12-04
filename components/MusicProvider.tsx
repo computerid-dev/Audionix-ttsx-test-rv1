@@ -22,9 +22,9 @@ import {
   reorderQueue,
   toggleShuffleQueue,
   type QueueState,
-} from '@/lib/metrolist/queue';
-import { DEFAULT_SETTINGS } from '@/lib/metrolist/seed';
-import { resolveMetrolistTheme } from '@/lib/metrolist/theme';
+} from '@/lib/core/queue';
+import { DEFAULT_SETTINGS } from '@/lib/core/seed';
+import { resolveAudionixTheme } from '@/lib/core/theme';
 import {
   loadLibraryState,
   recordTrackPlay,
@@ -36,13 +36,14 @@ import {
   saveSettings,
   normalizeSettings,
   type SavedCollectionItem,
-} from '@/lib/metrolist/storage';
+} from '@/lib/core/storage';
 import {
   BACKGROUND_RECOVERY_DELAYS_MS,
+  createSilentWavDataUri,
   buildMediaSessionPosition,
   computeElapsedWithDrift,
   shouldAutoRecoverBackgroundPlayback,
-} from '@/lib/metrolist/background';
+} from '@/lib/core/background';
 import type {
   BackgroundPopupMode,
   DetailTarget,
@@ -53,7 +54,7 @@ import type {
   RepeatMode,
   Track,
   UserPlaylist,
-} from '@/lib/metrolist/types';
+} from '@/lib/core/types';
 
 declare global {
   interface Window {
@@ -132,7 +133,7 @@ interface MusicContextValue {
   sleepTimerEndOfTrack: boolean;
   setSleepTimerEndOfTrack: (enabled: boolean) => void;
 
-  // Background Popup (iPhone 17-18 Pro Dynamic Island PiP / Overlay)
+  // Background Popup (Pop-out Player PiP / Overlay)
   popupMode: BackgroundPopupMode;
   setPopupMode: (mode: BackgroundPopupMode) => void;
   openBackgroundPopup: () => void;
@@ -167,7 +168,6 @@ interface MusicContextValue {
   lyrics: LyricsPayload | null;
   lyricsLoading: boolean;
 
-  // Library & Metrolist history
   history: PlayEvent[];
   likedTracks: Track[];
   isLiked: (videoId: string) => boolean;
@@ -271,6 +271,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
   const isMutedRef = useRef(false);
   const recoveryTimersRef = useRef<Array<ReturnType<typeof setTimeout>>>([]);
   const audioCtxRef = useRef<AudioContext | null>(null);
+  const silentAudioRef = useRef<HTMLAudioElement | null>(null);
   const lastTickMsRef = useRef<number>(0);
 
   const currentTrack = useMemo(() => getCurrentTrack(queueState), [queueState]);
@@ -301,6 +302,27 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
   // Lightweight non-focus-stealing Web Audio keep-alive (keeps renderer audio thread alive without stealing Android HTMLMediaElement focus from YouTube IFrame)
   const ensureSilentAudioThread = useCallback(() => {
     if (typeof window === 'undefined' || !settingsRef.current.backgroundPlay) return;
+    // A real looping <audio> element is what makes browsers treat the page as a media
+    // player (keeps it alive in the background, shows lock-screen controls).
+    try {
+      if (!silentAudioRef.current) {
+        const el = document.createElement('audio');
+        el.src = createSilentWavDataUri();
+        el.loop = true;
+        el.volume = 0.05;
+        el.setAttribute('playsinline', '');
+        el.setAttribute('aria-hidden', 'true');
+        el.style.display = 'none';
+        document.body.appendChild(el);
+        silentAudioRef.current = el;
+      }
+      if (silentAudioRef.current.paused) {
+        void silentAudioRef.current.play().catch(() => {});
+      }
+    } catch {
+      // autoplay blocked until the next user gesture
+    }
+
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
@@ -406,7 +428,6 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // Sync Metrolist dark/light, Pure Black AMOLED class & Material 3 dynamic CSS variables on <html>
   useEffect(() => {
     if (!hydrated) return;
     const root = document.documentElement;
@@ -423,7 +444,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
 
     root.dataset.design = settings.designStyle;
 
-    const { tokens } = resolveMetrolistTheme(
+    const { tokens } = resolveAudionixTheme(
       {
         theme: settings.theme,
         pureBlack: settings.pureBlack,
@@ -628,7 +649,6 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       setCurrentTime(0);
       setDuration(currentTrack.duration ?? 210);
 
-      // Record play in Metrolist history
       setHistory((prev) => {
         const updated = recordTrackPlay(prev, currentTrack);
         saveHistory(updated);
@@ -656,7 +676,6 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
         if (!cancelled) setLyricsLoading(false);
       }
 
-      // Metrolist Auto-Continue Radio: prefetch Up Nexts when near end of queue
       const remaining = queueState.queue.length - 1 - queueState.currentIndex;
       if (
         settings.autoContinueRadio &&
@@ -702,8 +721,11 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
 
     if (isPlaying && settings.backgroundPlay && currentTrack) {
       ensureSilentAudioThread();
-    } else if (audioCtxRef.current && audioCtxRef.current.state === 'running') {
-      void audioCtxRef.current.suspend().catch(() => {});
+    } else {
+      silentAudioRef.current?.pause();
+      if (audioCtxRef.current && audioCtxRef.current.state === 'running') {
+        void audioCtxRef.current.suspend().catch(() => {});
+      }
     }
   }, [isPlaying, settings.backgroundPlay, currentTrack, ensureSilentAudioThread]);
 
@@ -715,6 +737,9 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
         void audioCtxRef.current.close().catch(() => {});
         audioCtxRef.current = null;
       }
+      silentAudioRef.current?.pause();
+      silentAudioRef.current?.remove();
+      silentAudioRef.current = null;
     };
   }, [clearRecoveryTimers]);
 
@@ -766,7 +791,13 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     document.addEventListener('visibilitychange', handleVisibilityChange);
     window.addEventListener('blur', handleWindowBlur);
     window.addEventListener('pageshow', handleWindowBlur);
+    window.addEventListener('pagehide', handleWindowBlur);
+    document.addEventListener('resume', handleWindowBlur);
+    document.addEventListener('freeze', handleWindowBlur);
     return () => {
+      window.removeEventListener('pagehide', handleWindowBlur);
+      document.removeEventListener('resume', handleWindowBlur);
+      document.removeEventListener('freeze', handleWindowBlur);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('blur', handleWindowBlur);
       window.removeEventListener('pageshow', handleWindowBlur);
