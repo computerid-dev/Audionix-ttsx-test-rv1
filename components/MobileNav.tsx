@@ -20,8 +20,9 @@ import {
   LiquidGlassBackdropLayer,
   registerLiquidGlassFilter,
 } from './LiquidGlassSurface';
+import { BrandMark } from './BrandMark';
 import { useMusic } from './MusicProvider';
-import type { NavTab } from '@/lib/metrolist/types';
+import type { NavTab } from '@/lib/core/types';
 import { cn } from '@/lib/utils';
 
 const MOBILE_TABS: Array<{
@@ -29,10 +30,10 @@ const MOBILE_TABS: Array<{
   label: string;
   icon: React.ComponentType<{ className?: string }>;
 }> = [
-  { id: 'home', label: 'Home', icon: Home },
-  { id: 'search', label: 'Search', icon: Search },
-  { id: 'charts', label: 'Explore', icon: Compass },
-  { id: 'library', label: 'Library', icon: Library },
+  { id: 'home', label: 'Discover', icon: Home },
+  { id: 'charts', label: 'Top', icon: Compass },
+  { id: 'search', label: 'Find', icon: Search },
+  { id: 'library', label: 'Collection', icon: Library },
 ];
 
 const LIQUID_SPRING = {
@@ -59,12 +60,13 @@ export function MobileTopBar() {
           setActiveTab('home');
           openDetail(null);
         }}
-        className="text-base font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
+        className="flex items-center gap-2 text-base font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
       >
+        <BrandMark className="w-7 h-7" />
         Audionix
       </button>
 
-      {/* Center slot intentionally stays open for the top-center Dynamic Island */}
+      {/* Center slot intentionally stays open for the top-center Pop-out Player */}
 
       <button
         type="button"
@@ -111,15 +113,15 @@ export function MobileBottomTabs() {
   const lastScrollYRef = useRef(0);
   const compactRef = useRef(false);
 
-  // Draggable Apple Music iOS 27 Prismatic Liquid Glass Lens state
+  // Draggable Prismatic Crystal Glass Lens state
   const navRef = useRef<HTMLElement | null>(null);
   const dragStartRef = useRef<{ x: number; pointerId: number } | null>(null);
   const suppressNextClickRef = useRef(false);
   const [dragLens, setDragLens] = useState<DragLensState | null>(null);
 
-  // Smooth Apple Music iOS 27 scroll-morphing listener (only active in Liquid Glass mode):
-  // Scroll down -> morph into compact floating 3-pill Liquid Glass dock
-  // Scroll up or top -> morph smoothly back into expanded 2-tier Liquid Glass dock
+  // Smooth scroll-morphing listener (only active in Crystal Glass mode):
+  // Scroll down -> morph into compact floating 3-pill Crystal Glass dock
+  // Scroll up or top -> morph smoothly back into expanded 2-tier Crystal Glass dock
   useEffect(() => {
     if (typeof window === 'undefined' || !isLiquidGlass) {
       compactRef.current = false;
@@ -221,7 +223,7 @@ export function MobileBottomTabs() {
     setActiveTab(tabId);
   };
 
-  // Compute clamped horizontal ratio & tab index for Liquid Glass slide gesture
+  // Compute clamped horizontal ratio & tab index for Crystal Glass slide gesture
   const computePointerSlot = (clientX: number) => {
     const el = navRef.current;
     if (!el) return null;
@@ -321,7 +323,7 @@ export function MobileBottomTabs() {
         {/* Lightweight Solid MiniPlayer Strip above bottom nav */}
         {currentTrack && (
           <div className="px-2.5 pb-2">
-            <div className="relative max-w-md mx-auto h-[56px] rounded-[18px] metro-surface shadow-lg px-2.5 flex items-center gap-2.5 overflow-hidden">
+            <div className="relative max-w-md mx-auto h-[56px] rounded-[18px] ax-surface shadow-lg px-2.5 flex items-center gap-2.5 overflow-hidden">
               <div className="pointer-events-none absolute inset-x-3 bottom-0 h-[2px] bg-black/5 dark:bg-white/10 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-[var(--m3-primary)] transition-[width] duration-200"
@@ -380,8 +382,8 @@ export function MobileBottomTabs() {
                   onClick={toggleBackgroundPopup}
                   aria-label={
                     popupMode === 'off'
-                      ? 'Pop out Dynamic Island'
-                      : 'Close Dynamic Island popup'
+                      ? 'Pop out Pop-out Player'
+                      : 'Close Pop-out Player popup'
                   }
                   className={cn(
                     'w-9 h-9 rounded-full flex items-center justify-center active:scale-90 transition-all',
@@ -448,10 +450,10 @@ export function MobileBottomTabs() {
   }
 
   /* ============================================================================
-   * MODE 2: APPLE MUSIC iOS 27 CRYSTAL FLOATING LIQUID GLASS DOCK
+   * MODE 2: CRYSTAL FLOATING DOCK
    * - Crisp low-blur optical glass (clean background readability on scroll)
    * - Smooth scroll-down 3-pill compact morph & scroll-up expanded restore
-   * - Interactive Slide-to-Switch draggable prismatic Liquid Glass droplet lens
+   * - Interactive Slide-to-Switch draggable prismatic Crystal Glass droplet lens
    * ============================================================================ */
   const highlightedIdx = dragLens ? dragLens.targetIndex : activeTabIndex;
   const isDraggingLens = Boolean(dragLens?.dragging);
@@ -466,7 +468,7 @@ export function MobileBottomTabs() {
     >
       <div className="max-w-md mx-auto">
         {isScrolledCompact ? (
-          /* COMPACT SCROLL-DOWN STATE (3 Floating Liquid Glass Pills — opacity stays 1 so Chromium never suspends backdrop-filter: url(#...)) */
+          /* COMPACT SCROLL-DOWN STATE (3 Floating Crystal Glass Pills — opacity stays 1 so Chromium never suspends backdrop-filter: url(#...)) */
           <motion.div
             key="liquid-dock-compact"
             initial={{ y: 10, scale: 0.97 }}
@@ -474,7 +476,7 @@ export function MobileBottomTabs() {
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="flex items-center gap-2.5 pointer-events-auto"
           >
-              {/* Left Circular Active Tab Liquid Glass Orb */}
+              {/* Left Circular Active Tab Crystal Glass Orb */}
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.91 }}
@@ -495,7 +497,7 @@ export function MobileBottomTabs() {
                 <ActiveTabIcon className="relative z-10 w-[22px] h-[22px] stroke-[2.25]" />
               </motion.button>
 
-              {/* Center Floating Liquid Glass MiniPlayer Capsule */}
+              {/* Center Floating Crystal Glass MiniPlayer Capsule */}
               <motion.div
                 layout
                 transition={LIQUID_SPRING}
@@ -567,7 +569,7 @@ export function MobileBottomTabs() {
                 </button>
               </motion.div>
 
-              {/* Right Circular Search Liquid Glass Orb */}
+              {/* Right Circular Search Crystal Glass Orb */}
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.91 }}
@@ -591,7 +593,7 @@ export function MobileBottomTabs() {
               </motion.button>
             </motion.div>
           ) : (
-            /* EXPANDED DEFAULT / SCROLL-UP STATE (2 Stacked Floating Crystal Liquid Glass Pills — opacity stays 1 for instant blur/refraction) */
+            /* EXPANDED DEFAULT / SCROLL-UP STATE (2 Stacked Floating Crystal Crystal Glass Pills — opacity stays 1 for instant blur/refraction) */
             <motion.div
               key="liquid-dock-expanded"
               initial={{ y: 10, scale: 0.97 }}
@@ -599,7 +601,7 @@ export function MobileBottomTabs() {
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-col gap-2 pointer-events-auto"
             >
-              {/* Top Pill: Floating Liquid Glass MiniPlayer */}
+              {/* Top Pill: Floating Crystal Glass MiniPlayer */}
               <div className="relative h-[52px] rounded-full px-2.5 flex items-center gap-2.5 overflow-hidden">
                 <LiquidGlassBackdropLayer
                   preset="pill"
@@ -683,8 +685,8 @@ export function MobileBottomTabs() {
                       onClick={toggleBackgroundPopup}
                       aria-label={
                         popupMode === 'off'
-                          ? 'Pop out Dynamic Island'
-                          : 'Close Dynamic Island popup'
+                          ? 'Pop out Pop-out Player'
+                          : 'Close Pop-out Player popup'
                       }
                       className={cn(
                         'w-9 h-9 rounded-full flex items-center justify-center active:scale-90 transition-all',
@@ -699,7 +701,7 @@ export function MobileBottomTabs() {
                 </div>
               </div>
 
-              {/* Bottom Pill: Draggable Floating Liquid Glass 4-Tab Navigation Bar */}
+              {/* Bottom Pill: Draggable Floating Crystal Glass 4-Tab Navigation Bar */}
               <nav
                 ref={navRef}
                 aria-label="Mobile navigation"
@@ -717,7 +719,7 @@ export function MobileBottomTabs() {
                   fallbackHeight={62}
                 />
 
-                {/* Live Draggable Prismatic Liquid Glass Droplet with real SVG lip-profile magnification */}
+                {/* Live Draggable Prismatic Crystal Glass Droplet with real SVG lip-profile magnification */}
                 <AnimatePresence>
                   {isDraggingLens && dragLens && (
                     <motion.span
