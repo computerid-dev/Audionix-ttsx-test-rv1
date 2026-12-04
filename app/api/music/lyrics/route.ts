@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { parseLrcLyrics } from '@/lib/metrolist/lyrics';
-import type { LyricsPayload } from '@/lib/metrolist/types';
+import { parseLrcLyrics } from '@/lib/core/lyrics';
+import type { LyricsPayload } from '@/lib/core/types';
 import { getYTMusicClient } from '@/lib/server/ytmusic';
 
 export const dynamic = 'force-dynamic';
@@ -41,7 +41,6 @@ export async function GET(req: NextRequest) {
     // Fallback to LRCLIB below
   }
 
-  // 2. Try LRCLIB (same synced lyrics source Metrolist uses!)
   if (title && artist) {
     try {
       const cleanTitle = title.replace(/\s*\([^)]*\)|\s*\[[^\]]*\]/g, '').trim();
