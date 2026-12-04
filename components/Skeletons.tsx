@@ -42,7 +42,7 @@ export function QuickPicksSkeleton() {
       {[0, 1, 2].map((col) => (
         <div
           key={`skel-qp-col-${col}`}
-          className="rounded-3xl metro-surface p-2 space-y-1"
+          className="rounded-3xl ax-surface p-2 space-y-1"
         >
           {[0, 1, 2, 3].map((row) => (
             <div
@@ -98,7 +98,7 @@ export function TrackListSkeleton({ rows = 8 }: { rows?: number }) {
     <div
       aria-busy="true"
       aria-label="Loading tracks"
-      className="rounded-3xl metro-surface divide-y divide-black/5 dark:divide-white/[0.06]"
+      className="rounded-3xl ax-surface divide-y divide-black/5 dark:divide-white/[0.06]"
     >
       {Array.from({ length: rows }).map((_, idx) => (
         <div key={`skel-row-${idx}`} className="flex items-center gap-3 px-4 py-2.5">
@@ -128,7 +128,7 @@ export function SearchResultsSkeleton() {
           {[0, 1, 2, 3, 4].map((i) => (
             <div
               key={`skel-col-${i}`}
-              className="p-2.5 rounded-2xl metro-surface space-y-2.5"
+              className="p-2.5 rounded-2xl ax-surface space-y-2.5"
             >
               <div className="w-full aspect-square rounded-xl skeleton-block" />
               <div className="space-y-1.5">
