@@ -39,8 +39,8 @@ import {
   buildKeepListening,
   buildQuickPicks,
   buildSpeedDial,
-} from '@/lib/metrolist/recommendations';
-import type { HomeShelf, HomeShelfItem, Track } from '@/lib/metrolist/types';
+} from '@/lib/core/recommendations';
+import type { HomeShelf, HomeShelfItem, Track } from '@/lib/core/types';
 
 const emptySubscribe = () => () => {};
 
@@ -171,7 +171,6 @@ export function HomeView() {
   const [moodTracks, setMoodTracks] = useState<Track[] | null>(null);
   const [moodLoading, setMoodLoading] = useState(false);
 
-  // Trending by genre state (matching IMG_2148 reference)
   const [selectedGenreId, setSelectedGenreId] = useState<string>('pop');
   const [genreTracksMap, setGenreTracksMap] = useState<Record<string, Track[]>>({});
   const [genreLoading, setGenreLoading] = useState(false);
@@ -473,7 +472,7 @@ export function HomeView() {
               {greeting}
             </h1>
             <p className="text-[13px] opacity-60 mt-0.5 truncate">
-              Curated mixes & live YouTube Music picks
+              Curated mixes and live picks
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -481,7 +480,7 @@ export function HomeView() {
               type="button"
               onClick={() => setActiveTab('search')}
               aria-label="Search music"
-              className="w-10 h-10 rounded-full metro-surface flex items-center justify-center hover:brightness-110 transition-all"
+              className="w-10 h-10 rounded-full ax-surface flex items-center justify-center hover:brightness-110 transition-all"
             >
               <Search className="w-[18px] h-[18px]" />
             </button>
@@ -490,7 +489,7 @@ export function HomeView() {
               onClick={() => void refreshHome()}
               disabled={loading}
               aria-label="Refresh home feed"
-              className="w-10 h-10 rounded-full metro-surface flex items-center justify-center hover:brightness-110 transition-all disabled:opacity-50"
+              className="w-10 h-10 rounded-full ax-surface flex items-center justify-center hover:brightness-110 transition-all disabled:opacity-50"
             >
               <RefreshCw className={`w-[17px] h-[17px] ${loading ? 'animate-spin' : ''}`} />
             </button>
@@ -509,7 +508,7 @@ export function HomeView() {
                 className={`px-3.5 h-8 rounded-full text-[13px] font-semibold shrink-0 transition-all ${
                   active
                     ? 'bg-[var(--m3-primary)] text-[var(--m3-on-primary)]'
-                    : 'metro-surface text-neutral-700 dark:text-neutral-200 hover:brightness-110'
+                    : 'ax-surface text-neutral-700 dark:text-neutral-200 hover:brightness-110'
                 }`}
               >
                 {chip.label}
@@ -540,7 +539,7 @@ export function HomeView() {
           {moodLoading ? (
             <QuickPicksSkeleton />
           ) : moodTracks && moodTracks.length > 0 ? (
-            <div className="rounded-3xl metro-surface divide-y divide-black/5 dark:divide-white/[0.06]">
+            <div className="rounded-3xl ax-surface divide-y divide-black/5 dark:divide-white/[0.06]">
               {moodTracks.slice(0, 10).map((track, idx) => {
                 const active = currentTrack?.videoId === track.videoId;
                 return (
@@ -579,7 +578,7 @@ export function HomeView() {
               })}
             </div>
           ) : (
-            <div className="rounded-3xl metro-surface p-6 text-[13.5px] opacity-65">
+            <div className="rounded-3xl ax-surface p-6 text-[13.5px] opacity-65">
               No tracks found for this mood right now.
             </div>
           )}
@@ -592,7 +591,7 @@ export function HomeView() {
           {/* 1. Editorial Featured Spotlight Banner (Distinct visual anchor) */}
           {spotlightTrack && (
             <section
-              className="relative overflow-hidden rounded-[28px] metro-surface p-4 sm:p-5"
+              className="relative overflow-hidden rounded-[28px] ax-surface p-4 sm:p-5"
               style={{
                 background: isDarkTheme
                   ? 'linear-gradient(125deg, color-mix(in srgb, var(--m3-primary) 18%, var(--m3-surface)), var(--m3-surface) 68%)'
@@ -688,7 +687,7 @@ export function HomeView() {
               {/* Bold Section Heading */}
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-[22px] sm:text-[24px] font-bold tracking-tight">
-                  Trending by genre
+                  Genre Spotlight
                 </h2>
                 <span className="text-[11.5px] font-semibold opacity-55 hidden sm:inline-flex items-center gap-1">
                   <Flame className="w-3.5 h-3.5" />
@@ -806,12 +805,12 @@ export function HomeView() {
             onOpenShelfItem={handleShelfItemClick}
           />
 
-          {/* 3. Speed Dial (Compact 2×4 Metrolist Quick Launch Grid) */}
+          {/* 3. Shortcuts (Compact 2×4 Audionix Quick Launch Grid) */}
           {speedDial.length > 0 && (
             <section className="space-y-3 cv-auto">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-[19px] font-bold tracking-tight">
-                  Speed Dial
+                  Shortcuts
                 </h2>
                 <button
                   type="button"
@@ -869,7 +868,7 @@ export function HomeView() {
             onPlayTrack={(track, queue) => playTrack(track, queue)}
           />
 
-          {/* 4. Quick Picks (Metrolist Multi-Column 4-Row Grouped Cards) */}
+          {/* 4. Start Here (Audionix Multi-Column 4-Row Grouped Cards) */}
           <section className="space-y-3 cv-auto">
             <div className="flex items-center justify-between gap-2">
               <div>
@@ -877,14 +876,14 @@ export function HomeView() {
                   Start radio from a song
                 </p>
                 <h2 className="text-[19px] font-bold tracking-tight">
-                  Quick Picks
+                  Start Here
                 </h2>
               </div>
               {quickPicks.length > 0 && (
                 <button
                   type="button"
                   onClick={() => playTrack(quickPicks[0], quickPicks)}
-                  className="inline-flex items-center gap-1.5 px-3.5 h-8 rounded-full metro-surface text-[12px] font-semibold hover:brightness-110 transition-all"
+                  className="inline-flex items-center gap-1.5 px-3.5 h-8 rounded-full ax-surface text-[12px] font-semibold hover:brightness-110 transition-all"
                 >
                   <Play className="w-3.5 h-3.5 fill-current text-[var(--m3-primary)]" />
                   Play all
@@ -899,7 +898,7 @@ export function HomeView() {
                 {quickPickColumns.map((col, colIdx) => (
                   <div
                     key={`qp-col-${colIdx}`}
-                    className="rounded-3xl metro-surface p-2 space-y-0.5"
+                    className="rounded-3xl ax-surface p-2 space-y-0.5"
                   >
                     {col.map((track) => {
                       const active = currentTrack?.videoId === track.videoId;
@@ -954,11 +953,11 @@ export function HomeView() {
             )}
           </section>
 
-          {/* 5. Keep Listening (Editorial Feature Cards) */}
+          {/* 5. Pick Up Again (Editorial Feature Cards) */}
           {keepListening.length > 0 && (
             <section className="space-y-3 cv-auto">
               <h2 className="text-[19px] font-bold tracking-tight">
-                Keep Listening
+                Pick Up Again
               </h2>
               <div className="flex gap-3.5 overflow-x-auto no-scrollbar pb-2">
                 {keepListening.map((track) => {
@@ -966,7 +965,7 @@ export function HomeView() {
                   return (
                     <div
                       key={`kl-${track.videoId}`}
-                      className="w-40 sm:w-44 shrink-0 group rounded-2xl metro-surface p-2.5 transition-all hover:brightness-105"
+                      className="w-40 sm:w-44 shrink-0 group rounded-2xl ax-surface p-2.5 transition-all hover:brightness-105"
                     >
                       <button
                         type="button"
@@ -1007,12 +1006,12 @@ export function HomeView() {
             </section>
           )}
 
-          {/* 6. Forgotten Favorites (Distinct Horizontal 2-Row Compact Cards) */}
+          {/* 6. Back in Rotation (Distinct Horizontal 2-Row Compact Cards) */}
           {forgottenFavorites.length > 0 && (
             <section className="space-y-3 cv-auto">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-[19px] font-bold tracking-tight">
-                  Forgotten Favorites
+                  Back in Rotation
                 </h2>
                 <button
                   type="button"
@@ -1030,7 +1029,7 @@ export function HomeView() {
                   return (
                     <div
                       key={`ff-${track.videoId}`}
-                      className={`group flex items-center gap-3 p-2.5 rounded-2xl metro-surface transition-all hover:brightness-105 ${
+                      className={`group flex items-center gap-3 p-2.5 rounded-2xl ax-surface transition-all hover:brightness-105 ${
                         active ? 'ring-1 ring-[var(--m3-primary)]' : ''
                       }`}
                     >
