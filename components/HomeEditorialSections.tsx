@@ -4,7 +4,7 @@ import React, { useMemo } from 'react';
 import { ChevronRight, Music2, Play, Plus } from 'lucide-react';
 import { ArtworkImage } from './ArtworkImage';
 import { TrackContextMenu } from './TrackContextMenu';
-import type { ContentRegion, HomeShelf, HomeShelfItem, Track } from '@/lib/metrolist/types';
+import type { ContentRegion, HomeShelf, HomeShelfItem, Track } from '@/lib/core/types';
 
 const COLLAGE_PALETTES = [
   { bg: 'linear-gradient(160deg, #9C3F1E 0%, #B44E27 55%, #843115 100%)', ring: 'rgba(255,255,255,0.16)' },
