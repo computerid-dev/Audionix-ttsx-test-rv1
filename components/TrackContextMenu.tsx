@@ -11,7 +11,7 @@ import {
   User,
 } from 'lucide-react';
 import { useMusic } from './MusicProvider';
-import type { Track } from '@/lib/metrolist/types';
+import type { Track } from '@/lib/core/types';
 
 interface TrackContextMenuProps {
   track: Track;
