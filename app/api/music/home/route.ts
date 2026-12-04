@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { SEED_TRACKS } from '@/lib/metrolist/seed';
-import type { HomeShelf, Track } from '@/lib/metrolist/types';
+import { SEED_TRACKS } from '@/lib/core/seed';
+import type { HomeShelf, Track } from '@/lib/core/types';
 import {
   getYTMusicClient,
   normalizeHomeSections,
