@@ -18,13 +18,13 @@ import { ArtworkImage } from './ArtworkImage';
 import { useMusic } from './MusicProvider';
 import { DetailViewSkeleton } from './Skeletons';
 import { TrackContextMenu } from './TrackContextMenu';
-import { formatDuration } from '@/lib/metrolist/lyrics';
+import { formatDuration } from '@/lib/core/lyrics';
 import {
   computeTotalDurationSec,
   filterTracksByQuery,
   formatLongDuration,
-} from '@/lib/metrolist/statsEngine';
-import type { AlbumSummary, PlaylistSummary, Track } from '@/lib/metrolist/types';
+} from '@/lib/core/statsEngine';
+import type { AlbumSummary, PlaylistSummary, Track } from '@/lib/core/types';
 import { cn } from '@/lib/utils';
 
 interface RemoteDetailData {
@@ -128,12 +128,12 @@ export function DetailView() {
           <button
             type="button"
             onClick={() => openDetail(null)}
-            className="h-10 px-4 rounded-full metro-surface inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200"
+            className="h-10 px-4 rounded-full ax-surface inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back</span>
           </button>
-          <div className="rounded-[28px] metro-surface p-8 text-center text-sm text-slate-500">
+          <div className="rounded-[28px] ax-surface p-8 text-center text-sm text-slate-500">
             Playlist not found.
           </div>
         </div>
@@ -146,7 +146,7 @@ export function DetailView() {
     return (
       <div data-testid="detail-view" className="space-y-6 pb-36">
         {/* Immersive Adaptive Artwork Hero Banner */}
-        <section className="relative overflow-hidden rounded-[32px] metro-surface p-5 sm:p-7">
+        <section className="relative overflow-hidden rounded-[32px] ax-surface p-5 sm:p-7">
           {cover && (
             <>
               <img
@@ -194,7 +194,7 @@ export function DetailView() {
                       value={draftName}
                       onChange={(e) => setDraftName(e.target.value)}
                       aria-label="Edit playlist name"
-                      className="h-11 px-4 rounded-2xl metro-surface text-lg font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[var(--m3-ring)]"
+                      className="h-11 px-4 rounded-2xl ax-surface text-lg font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[var(--m3-ring)]"
                       autoFocus
                     />
                     <button
@@ -346,7 +346,7 @@ export function DetailView() {
               onChange={(e) => setTrackFilter(e.target.value)}
               placeholder="Filter tracks in playlist..."
               aria-label="Filter playlist tracks"
-              className="w-full h-10 pl-10 pr-9 rounded-full metro-surface text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--m3-ring)]"
+              className="w-full h-10 pl-10 pr-9 rounded-full ax-surface text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--m3-ring)]"
             />
             {trackFilter && (
               <button
@@ -362,15 +362,15 @@ export function DetailView() {
         )}
 
         {userPlaylist.tracks.length === 0 ? (
-          <div className="rounded-[28px] metro-surface p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+          <div className="rounded-[28px] ax-surface p-10 text-center text-sm text-slate-500 dark:text-slate-400">
             This playlist is empty. Use the menu on any song to add tracks here.
           </div>
         ) : filteredTracks.length === 0 ? (
-          <div className="rounded-[28px] metro-surface p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+          <div className="rounded-[28px] ax-surface p-8 text-center text-sm text-slate-500 dark:text-slate-400">
             No tracks match &ldquo;{trackFilter}&rdquo;.
           </div>
         ) : (
-          <div className="rounded-[28px] metro-surface divide-y divide-black/5 dark:divide-white/[0.06]">
+          <div className="rounded-[28px] ax-surface divide-y divide-black/5 dark:divide-white/[0.06]">
             {filteredTracks.map((track, idx) => {
               const active = currentTrack?.videoId === track.videoId;
               return (
@@ -453,7 +453,7 @@ export function DetailView() {
           <button
             type="button"
             onClick={() => openDetail(null)}
-            className="h-10 px-4 rounded-full metro-surface inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200"
+            className="h-10 px-4 rounded-full ax-surface inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back</span>
@@ -465,19 +465,19 @@ export function DetailView() {
           <button
             type="button"
             onClick={() => openDetail(null)}
-            className="h-10 px-4 rounded-full metro-surface inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200"
+            className="h-10 px-4 rounded-full ax-surface inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back</span>
           </button>
-          <div className="rounded-[28px] metro-surface p-8 text-center text-sm text-[var(--m3-primary)]">
+          <div className="rounded-[28px] ax-surface p-8 text-center text-sm text-[var(--m3-primary)]">
             {error}
           </div>
         </div>
       ) : remote ? (
         <>
           {/* Immersive Adaptive Blurred Artwork Hero */}
-          <section className="relative overflow-hidden rounded-[32px] metro-surface p-5 sm:p-7">
+          <section className="relative overflow-hidden rounded-[32px] ax-surface p-5 sm:p-7">
             {thumb && (
               <>
                 <img
@@ -601,7 +601,7 @@ export function DetailView() {
                 onChange={(e) => setTrackFilter(e.target.value)}
                 placeholder="Filter tracks..."
                 aria-label="Filter detail tracks"
-                className="w-full h-10 pl-10 pr-9 rounded-full metro-surface text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--m3-ring)]"
+                className="w-full h-10 pl-10 pr-9 rounded-full ax-surface text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--m3-ring)]"
               />
               {trackFilter && (
                 <button
@@ -618,7 +618,7 @@ export function DetailView() {
 
           {/* Tracks */}
           {filteredTracks.length > 0 && (
-            <div className="rounded-[28px] metro-surface divide-y divide-black/5 dark:divide-white/[0.06]">
+            <div className="rounded-[28px] ax-surface divide-y divide-black/5 dark:divide-white/[0.06]">
               {filteredTracks.map((track, idx) => {
                 const active = currentTrack?.videoId === track.videoId;
                 return (
@@ -694,7 +694,7 @@ export function DetailView() {
                         thumbnail: alb.thumbnail,
                       })
                     }
-                    className="w-40 shrink-0 text-left p-2.5 rounded-[22px] metro-surface hover:bg-[var(--m3-surface-high)] transition-colors space-y-2"
+                    className="w-40 shrink-0 text-left p-2.5 rounded-[22px] ax-surface hover:bg-[var(--m3-surface-high)] transition-colors space-y-2"
                   >
                     <ArtworkImage
                       src={alb.thumbnail}
