@@ -17,7 +17,7 @@ import { TrackContextMenu } from './TrackContextMenu';
 import {
   computeListeningStats,
   type StatsPeriod,
-} from '@/lib/metrolist/statsEngine';
+} from '@/lib/core/statsEngine';
 import { cn } from '@/lib/utils';
 
 const PERIODS: Array<{ id: StatsPeriod; label: string }> = [
@@ -153,7 +153,7 @@ export function StatsView() {
       </div>
 
       {/* Expressive Listening Hero */}
-      <section className="relative overflow-hidden rounded-[28px] metro-surface p-5 sm:p-7">
+      <section className="relative overflow-hidden rounded-[28px] ax-surface p-5 sm:p-7">
         {topSong?.track.thumbnail && (
           <>
             <img
@@ -212,7 +212,7 @@ export function StatsView() {
       </section>
 
       {stats.totalPlays === 0 ? (
-        <div className="rounded-[28px] metro-surface p-10 text-center space-y-2">
+        <div className="rounded-[28px] ax-surface p-10 text-center space-y-2">
           <p className="text-base font-semibold text-slate-900 dark:text-white">
             No plays recorded in this timeframe yet
           </p>
@@ -225,7 +225,7 @@ export function StatsView() {
           {/* Artist Share Breakdown + Rhythm Charts */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             {/* Top Artists Share Bar */}
-            <section className="lg:col-span-6 rounded-[28px] metro-surface p-5 space-y-4">
+            <section className="lg:col-span-6 rounded-[28px] ax-surface p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-bold text-slate-950 dark:text-white">
                   Artist Rotation Share
@@ -291,7 +291,7 @@ export function StatsView() {
             </section>
 
             {/* 7-Day Weekday + 24-Hour Clock Charts */}
-            <section className="lg:col-span-6 rounded-[28px] metro-surface p-5 flex flex-col justify-between gap-6">
+            <section className="lg:col-span-6 rounded-[28px] ax-surface p-5 flex flex-col justify-between gap-6">
               {/* Weekday Bar Chart */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -398,7 +398,7 @@ export function StatsView() {
                         'relative overflow-hidden text-left p-4 transition-all group',
                         isFirst
                           ? 'rounded-tl-[28px] rounded-tr-[14px] rounded-bl-[14px] rounded-br-[28px] bg-[var(--m3-primary-container)] text-[var(--m3-on-primary-container)]'
-                          : 'rounded-2xl metro-surface hover:bg-[var(--m3-surface-high)]',
+                          : 'rounded-2xl ax-surface hover:bg-[var(--m3-surface-high)]',
                         active && 'ring-2 ring-[var(--m3-primary)]'
                       )}
                     >
@@ -454,7 +454,7 @@ export function StatsView() {
 
           {/* Remaining Ranked Tracks (#4+) */}
           {restSongs.length > 0 && (
-            <section className="rounded-[28px] metro-surface divide-y divide-black/5 dark:divide-white/[0.06]">
+            <section className="rounded-[28px] ax-surface divide-y divide-black/5 dark:divide-white/[0.06]">
               {restSongs.map((item, idx) => {
                 const rank = idx + 4;
                 const active = currentTrack?.videoId === item.track.videoId;
