@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import type { PlayerBackgroundStyle, ThemeMode } from '@/lib/metrolist/types';
+import type { PlayerBackgroundStyle, ThemeMode } from '@/lib/core/types';
 import { cn } from '@/lib/utils';
 
 interface PlayerBackgroundProps {
@@ -12,8 +12,6 @@ interface PlayerBackgroundProps {
 }
 
 /**
- * Multi-mode Now Playing background renderer ported from Metrolist's
- * `PlayerArtworkBackground.kt`:
  * - BLURRED_ARTWORK: Full-bleed blurred album artwork + balanced contrast scrim
  * - SOLID: Clean distraction-free Material 3 surface
  * - GRADIENT: 3-stop smooth vertical tonal gradient derived from artwork accent
