@@ -25,13 +25,13 @@ import { ArtworkImage } from './ArtworkImage';
 import { useMusic } from './MusicProvider';
 import { StatsView } from './StatsView';
 import { TrackContextMenu } from './TrackContextMenu';
-import { formatDuration } from '@/lib/metrolist/lyrics';
+import { formatDuration } from '@/lib/core/lyrics';
 import {
   buildAutoTopMixes,
   filterTracksByQuery,
   sortLibraryTracks,
   type LibraryTrackSortMode,
-} from '@/lib/metrolist/statsEngine';
+} from '@/lib/core/statsEngine';
 import { cn } from '@/lib/utils';
 
 type LibraryTab = 'playlists' | 'liked' | 'history' | 'stats' | 'saved';
@@ -228,7 +228,7 @@ export function LibraryView() {
                   'h-9 sm:h-10 px-3 sm:px-4 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0',
                   active
                     ? 'bg-[var(--m3-primary)] text-[var(--m3-on-primary)] shadow-sm'
-                    : 'metro-surface text-slate-700 dark:text-slate-200 hover:bg-[var(--m3-surface-high)]'
+                    : 'ax-surface text-slate-700 dark:text-slate-200 hover:bg-[var(--m3-surface-high)]'
                 )}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -254,7 +254,7 @@ export function LibraryView() {
               placeholder={`Filter ${tab}...`}
               aria-label="Filter library"
               data-testid="library-filter-input"
-              className="w-full h-10 pl-10 pr-9 rounded-full metro-surface text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--m3-ring)]"
+              className="w-full h-10 pl-10 pr-9 rounded-full ax-surface text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--m3-ring)]"
             />
             {localFilter && (
               <button
@@ -270,7 +270,7 @@ export function LibraryView() {
 
           <div className="flex items-center gap-2 shrink-0">
             {(tab === 'liked' || tab === 'history') && (
-              <div className="inline-flex items-center gap-1.5 h-10 px-3 rounded-full metro-surface">
+              <div className="inline-flex items-center gap-1.5 h-10 px-3 rounded-full ax-surface">
                 <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <select
                   aria-label="Sort tracks"
@@ -292,7 +292,7 @@ export function LibraryView() {
             )}
 
             {(tab === 'playlists' || tab === 'saved') && (
-              <div className="inline-flex items-center gap-1 p-1 rounded-full metro-surface">
+              <div className="inline-flex items-center gap-1 p-1 rounded-full ax-surface">
                 <button
                   type="button"
                   onClick={() => setViewMode('grid')}
@@ -400,7 +400,7 @@ export function LibraryView() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
             <form
               onSubmit={handleCreatePlaylist}
-              className="rounded-3xl metro-surface p-3 flex items-center gap-2"
+              className="rounded-3xl ax-surface p-3 flex items-center gap-2"
             >
               <input
                 type="text"
@@ -422,7 +422,7 @@ export function LibraryView() {
 
             <form
               onSubmit={handleImportYtmPlaylist}
-              className="rounded-3xl metro-surface p-3 flex items-center gap-2"
+              className="rounded-3xl ax-surface p-3 flex items-center gap-2"
             >
               <Link2 className="w-4 h-4 text-slate-400 ml-1 shrink-0" />
               <input
@@ -458,7 +458,7 @@ export function LibraryView() {
                   'h-8 px-3 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0',
                   selectedTag === null
                     ? 'bg-[var(--m3-primary-container)] text-[var(--m3-on-primary-container)]'
-                    : 'metro-surface text-slate-600 dark:text-slate-300'
+                    : 'ax-surface text-slate-600 dark:text-slate-300'
                 )}
               >
                 All Tags
@@ -475,7 +475,7 @@ export function LibraryView() {
                       'h-8 px-3 rounded-full text-xs font-semibold transition-colors whitespace-nowrap shrink-0',
                       active
                         ? 'bg-[var(--m3-primary)] text-[var(--m3-on-primary)]'
-                        : 'metro-surface text-slate-600 dark:text-slate-300 hover:bg-[var(--m3-surface-high)]'
+                        : 'ax-surface text-slate-600 dark:text-slate-300 hover:bg-[var(--m3-surface-high)]'
                     )}
                   >
                     #{tag}
@@ -487,7 +487,7 @@ export function LibraryView() {
 
           {/* Playlists Grid or List */}
           {filteredPlaylists.length === 0 ? (
-            <div className="rounded-[28px] metro-surface p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            <div className="rounded-[28px] ax-surface p-10 text-center text-sm text-slate-500 dark:text-slate-400">
               {playlists.length === 0
                 ? 'No playlists yet. Create one above to start organizing your tracks.'
                 : 'No playlists match your current filter or tag.'}
@@ -502,7 +502,7 @@ export function LibraryView() {
                 return (
                   <div
                     key={pl.id}
-                    className="rounded-[26px] metro-surface p-4 flex flex-col gap-3 group"
+                    className="rounded-[26px] ax-surface p-4 flex flex-col gap-3 group"
                   >
                     <div className="flex items-center gap-3.5">
                       <button
@@ -611,7 +611,7 @@ export function LibraryView() {
               })}
             </div>
           ) : (
-            <div className="rounded-[28px] metro-surface divide-y divide-black/5 dark:divide-white/[0.06]">
+            <div className="rounded-[28px] ax-surface divide-y divide-black/5 dark:divide-white/[0.06]">
               {filteredPlaylists.map((pl) => {
                 const cover = pl.coverUrl || pl.tracks[0]?.thumbnail || '';
                 return (
@@ -694,7 +694,7 @@ export function LibraryView() {
                     playTrack(displayedLikedTracks[idx], displayedLikedTracks);
                   }}
                   aria-label="Shuffle liked songs"
-                  className="h-9 px-3.5 rounded-full metro-surface text-xs font-semibold text-slate-800 dark:text-white flex items-center gap-1.5"
+                  className="h-9 px-3.5 rounded-full ax-surface text-xs font-semibold text-slate-800 dark:text-white flex items-center gap-1.5"
                 >
                   <Shuffle className="w-3.5 h-3.5" />
                   <span>Shuffle</span>
@@ -704,13 +704,13 @@ export function LibraryView() {
           </div>
 
           {displayedLikedTracks.length === 0 ? (
-            <div className="rounded-[28px] metro-surface p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            <div className="rounded-[28px] ax-surface p-10 text-center text-sm text-slate-500 dark:text-slate-400">
               {likedTracks.length === 0
                 ? 'Tap the heart icon on any song to build your Liked Songs vault.'
                 : 'No liked songs match your filter.'}
             </div>
           ) : (
-            <div className="rounded-[28px] metro-surface divide-y divide-black/5 dark:divide-white/[0.06]">
+            <div className="rounded-[28px] ax-surface divide-y divide-black/5 dark:divide-white/[0.06]">
               {displayedLikedTracks.map((track) => {
                 const active = currentTrack?.videoId === track.videoId;
                 return (
@@ -773,13 +773,13 @@ export function LibraryView() {
             Recently Played ({displayedHistory.length})
           </h2>
           {displayedHistory.length === 0 ? (
-            <div className="rounded-[28px] metro-surface p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            <div className="rounded-[28px] ax-surface p-10 text-center text-sm text-slate-500 dark:text-slate-400">
               {history.length === 0
                 ? 'No listening history recorded yet.'
                 : 'No history entries match your filter.'}
             </div>
           ) : (
-            <div className="rounded-[28px] metro-surface divide-y divide-black/5 dark:divide-white/[0.06]">
+            <div className="rounded-[28px] ax-surface divide-y divide-black/5 dark:divide-white/[0.06]">
               {displayedHistory.map((event) => {
                 const track = event.track;
                 const active = currentTrack?.videoId === track.videoId;
@@ -844,7 +844,7 @@ export function LibraryView() {
             Saved Collections ({savedCollection.length})
           </h2>
           {savedCollection.length === 0 ? (
-            <div className="rounded-[28px] metro-surface p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            <div className="rounded-[28px] ax-surface p-10 text-center text-sm text-slate-500 dark:text-slate-400">
               Open any album, playlist, or artist and tap Save to keep it here.
             </div>
           ) : viewMode === 'grid' ? (
@@ -870,7 +870,7 @@ export function LibraryView() {
                         thumbnail: item.thumbnail,
                       })
                     }
-                    className="text-left p-3 rounded-[24px] metro-surface hover:bg-[var(--m3-surface-high)] space-y-2 transition-colors"
+                    className="text-left p-3 rounded-[24px] ax-surface hover:bg-[var(--m3-surface-high)] space-y-2 transition-colors"
                   >
                     <ArtworkImage
                       src={item.thumbnail}
@@ -888,7 +888,7 @@ export function LibraryView() {
                 ))}
             </div>
           ) : (
-            <div className="rounded-[28px] metro-surface divide-y divide-black/5 dark:divide-white/[0.06]">
+            <div className="rounded-[28px] ax-surface divide-y divide-black/5 dark:divide-white/[0.06]">
               {savedCollection
                 .filter((item) => {
                   const q = localFilter.trim().toLowerCase();
