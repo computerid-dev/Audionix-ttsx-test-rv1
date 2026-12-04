@@ -16,12 +16,12 @@ import {
 } from 'lucide-react';
 import { ArtworkImage } from './ArtworkImage';
 import { useMusic } from './MusicProvider';
-import { findActiveLyricIndexWithOffset } from '@/lib/metrolist/lyricsEngine';
+import { findActiveLyricIndexWithOffset } from '@/lib/core/lyricsEngine';
 import type {
   AodArtworkShape,
   AodBackgroundStyle,
   AodClockStyle,
-} from '@/lib/metrolist/types';
+} from '@/lib/core/types';
 import { cn } from '@/lib/utils';
 
 const CLOCK_CYCLE: AodClockStyle[] = ['BOLD', 'MINIMAL', 'STACKED'];
