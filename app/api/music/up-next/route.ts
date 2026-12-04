@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { SEED_TRACKS } from '@/lib/metrolist/seed';
+import { SEED_TRACKS } from '@/lib/core/seed';
 import { enforceAudioOnly } from '@/lib/server/audioOnly';
 import { getYTMusicClient, normalizeSong } from '@/lib/server/ytmusic';
 
