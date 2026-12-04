@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { buildSquigglyWavePath } from '@/lib/metrolist/lyricsEngine';
-import type { SliderStyle } from '@/lib/metrolist/types';
+import { buildSquigglyWavePath } from '@/lib/core/lyricsEngine';
+import type { SliderStyle } from '@/lib/core/types';
 import { cn } from '@/lib/utils';
 
 interface PlayerSliderProps {
@@ -15,8 +15,6 @@ interface PlayerSliderProps {
 }
 
 /**
- * Authentic multi-style playback progress slider ported from Metrolist's
- * `PlaybackProgressSlider.kt` & `SquigglyProgress.kt`:
  * - SQUIGGLY: Smooth sinusoidal wave flattening over 550ms when paused/scrubbing,
  *   rising over 800ms when playing, with a vertical 4x16px rounded pill thumb.
  * - WAVY: Material 3 wavy active track with an 8px circular thumb and crisp track gap.
@@ -99,7 +97,6 @@ export function PlayerSlider({
       lastTs = now;
 
       const targetAmp = activeWaveRef.current && !reducedMotion ? 1 : 0;
-      // Metrolist timings: 800ms rise when playing, 550ms flatten when paused/dragging
       const speed = targetAmp > amplitudeRef.current ? 1 / 0.8 : 1 / 0.55;
       if (Math.abs(targetAmp - amplitudeRef.current) > 0.002) {
         const step = dtSec * speed;
@@ -112,7 +109,6 @@ export function PlayerSlider({
       }
 
       if (amplitudeRef.current > 0.01 && !reducedMotion) {
-        // Phase speed tuned to Metrolist's gentle horizontal wave flow
         const waveHz = styleRef.current === 'SQUIGGLY' ? 0.55 : 0.42;
         phaseRef.current = (phaseRef.current + dtSec * waveHz) % 1;
       }
@@ -197,7 +193,7 @@ export function PlayerSlider({
 
           {/* Thumb */}
           {style === 'SQUIGGLY' ? (
-            /* Metrolist SquigglyProgress vertical rounded pill thumb (4x16px) */
+            /* Audionix SquigglyProgress vertical rounded pill thumb (4x16px) */
             <span
               className={cn(
                 'absolute top-1/2 -translate-y-1/2 -translate-x-1/2 rounded-full bg-[var(--m3-primary)] shadow-md transition-transform duration-150',
