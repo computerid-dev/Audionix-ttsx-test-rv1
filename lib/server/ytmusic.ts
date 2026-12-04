@@ -16,7 +16,7 @@ import type {
   HomeShelfItem,
   PlaylistSummary,
   Track,
-} from '@/lib/metrolist/types';
+} from '@/lib/core/types';
 
 const POOL_LIMIT = 40;
 const clientPool = new Map<string, Promise<YTMusic>>();
