@@ -15,9 +15,9 @@ import { ArtworkImage } from './ArtworkImage';
 import { useMusic } from './MusicProvider';
 import { TrackListSkeleton } from './Skeletons';
 import { TrackContextMenu } from './TrackContextMenu';
-import { formatDuration } from '@/lib/metrolist/lyrics';
-import { SEED_TRACKS } from '@/lib/metrolist/seed';
-import type { AlbumSummary, HomeShelfItem, Track } from '@/lib/metrolist/types';
+import { formatDuration } from '@/lib/core/lyrics';
+import { SEED_TRACKS } from '@/lib/core/seed';
+import type { AlbumSummary, HomeShelfItem, Track } from '@/lib/core/types';
 import { cn } from '@/lib/utils';
 
 const CHART_QUERIES = [
@@ -164,7 +164,7 @@ export function ChartsView() {
               type="button"
               onClick={handleShuffleChart}
               aria-label="Shuffle chart"
-              className="h-11 px-4 rounded-full metro-surface text-xs sm:text-sm font-semibold text-slate-800 dark:text-white hover:bg-[var(--m3-surface-high)] flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+              className="h-11 px-4 rounded-full ax-surface text-xs sm:text-sm font-semibold text-slate-800 dark:text-white hover:bg-[var(--m3-surface-high)] flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
             >
               <Shuffle className="w-4 h-4" />
               <span>Shuffle</span>
@@ -244,7 +244,7 @@ export function ChartsView() {
                 'h-10 px-4 rounded-full text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0',
                 active
                   ? 'bg-[var(--m3-primary-container)] text-[var(--m3-on-primary-container)] shadow-sm'
-                  : 'metro-surface text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
+                  : 'ax-surface text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
               )}
             >
               {chart.label}
@@ -284,7 +284,7 @@ export function ChartsView() {
                         'relative overflow-hidden p-4 transition-all group flex flex-col justify-between gap-3.5',
                         isFirst
                           ? 'rounded-tl-[32px] rounded-tr-[16px] rounded-bl-[16px] rounded-br-[32px] bg-[var(--m3-primary-container)] text-[var(--m3-on-primary-container)] shadow-lg'
-                          : 'rounded-[24px] metro-surface hover:bg-[var(--m3-surface-high)]',
+                          : 'rounded-[24px] ax-surface hover:bg-[var(--m3-surface-high)]',
                         active && 'ring-2 ring-[var(--m3-primary)]'
                       )}
                     >
@@ -354,7 +354,7 @@ export function ChartsView() {
               <h2 className="text-lg font-bold tracking-tight text-slate-950 dark:text-white">
                 Full Rankings
               </h2>
-              <div className="rounded-[28px] metro-surface divide-y divide-black/5 dark:divide-white/[0.06]">
+              <div className="rounded-[28px] ax-surface divide-y divide-black/5 dark:divide-white/[0.06]">
                 {restTracks.map((track, idx) => {
                   const rank = idx + 4;
                   const active = currentTrack?.videoId === track.videoId;
@@ -433,7 +433,7 @@ export function ChartsView() {
                     thumbnail: item.thumbnail,
                   })
                 }
-                className="text-left group space-y-2.5 p-3 rounded-[24px] metro-surface hover:bg-[var(--m3-surface-high)] transition-colors"
+                className="text-left group space-y-2.5 p-3 rounded-[24px] ax-surface hover:bg-[var(--m3-surface-high)] transition-colors"
               >
                 <ArtworkImage
                   src={item.thumbnail}
@@ -484,7 +484,7 @@ export function ChartsView() {
                     thumbnail: alb.thumbnail,
                   })
                 }
-                className="w-40 sm:w-44 shrink-0 text-left p-2.5 rounded-[22px] metro-surface hover:bg-[var(--m3-surface-high)] transition-colors group space-y-2"
+                className="w-40 sm:w-44 shrink-0 text-left p-2.5 rounded-[22px] ax-surface hover:bg-[var(--m3-surface-high)] transition-colors group space-y-2"
               >
                 <ArtworkImage
                   src={alb.thumbnail}
