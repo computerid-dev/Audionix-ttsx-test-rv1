@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useMemo, useRef, useState } from 'react';
+import { APP_INFO } from '@/lib/core/appInfo';
+import { useInstallPrompt } from '@/lib/pwa';
 import {
   AlertTriangle,
   AlignCenter,
@@ -20,6 +22,9 @@ import {
   Headphones,
   Image as ImageIcon,
   Info,
+  Code,
+  Smartphone,
+  UserRound,
   KeyRound,
   Layers,
   MessageCircle,
@@ -52,8 +57,8 @@ import {
 } from 'lucide-react';
 import { useMusic } from './MusicProvider';
 import { LyricsSettingsPreview } from './SyncedLyricsView';
-import { EQUALIZER_PRESETS } from '@/lib/metrolist/statsEngine';
-import { METROLIST_ACCENT_PALETTES } from '@/lib/metrolist/theme';
+import { EQUALIZER_PRESETS } from '@/lib/core/statsEngine';
+import { ACCENT_PALETTES } from '@/lib/core/theme';
 import type {
   AccentPreset,
   AodArtworkShape,
@@ -67,7 +72,7 @@ import type {
   PlayerBackgroundStyle,
   PlayerControlsStyle,
   SliderStyle,
-} from '@/lib/metrolist/types';
+} from '@/lib/core/types';
 
 type SettingsCategory =
   | 'all'
@@ -77,6 +82,7 @@ type SettingsCategory =
   | 'content'
   | 'storage'
   | 'community'
+  | 'developer'
   | 'about';
 
 const REGIONS: { code: ContentRegion; label: string; native: string }[] = [
@@ -93,7 +99,7 @@ const CORNER_RADII = [8, 16, 24, 32];
 
 const DESIGN_OPTIONS: { id: DesignStyle; label: string }[] = [
   { id: 'neo-brutalism', label: 'Neo Brutalism' },
-  { id: 'liquid-glass', label: 'Liquid Glass' },
+  { id: 'liquid-glass', label: 'Crystal' },
   { id: 'glassmorphism', label: 'GlassMorphism' },
   { id: 'neumorphism', label: 'NeuMorphism' },
 ];
@@ -147,10 +153,10 @@ const LYRICS_STYLE_OPTIONS: {
   label: string;
   desc: string;
 }[] = [
-  { id: 'APPLE', label: 'Apple', desc: 'Smooth horizontal fill with soft float & glow' },
-  { id: 'BRACCATO', label: 'Braccato', desc: '900ms rising wave crest with 1.11× emphasis' },
-  { id: 'EXPRESSIVE', label: 'Expressive', desc: 'Snappy 125ms attack bounce & vivid bloom' },
-  { id: 'SIMPLE', label: 'Simple', desc: 'Clean karaoke word sweep without bounce' },
+  { id: 'SMOOTH', label: 'Smooth', desc: 'Smooth horizontal fill with soft float & glow' },
+  { id: 'WAVE', label: 'Wave', desc: '900ms rising wave crest with 1.11× emphasis' },
+  { id: 'BOUNCE', label: 'Bounce', desc: 'Snappy 125ms attack bounce & vivid bloom' },
+  { id: 'PLAIN', label: 'Plain', desc: 'Clean karaoke word sweep without bounce' },
   { id: 'NONE', label: 'None', desc: 'Instant line highlight without word motion' },
 ];
 
@@ -184,6 +190,7 @@ const CATEGORIES: {
   { id: 'content', label: 'Content', icon: Globe },
   { id: 'storage', label: 'Storage', icon: Database },
   { id: 'community', label: 'Community', icon: Users },
+  { id: 'developer', label: 'Developer', icon: Code },
   { id: 'about', label: 'About', icon: Info },
 ];
 
@@ -300,6 +307,7 @@ export function SettingsView() {
 
   const [activeCategory, setActiveCategory] = useState<SettingsCategory>('all');
   const [filterText, setFilterText] = useState('');
+  const { canInstall, installed, install } = useInstallPrompt();
   const [cookieDraft, setCookieDraft] = useState(settings.ytCookie);
   const [showCookie, setShowCookie] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -395,7 +403,7 @@ export function SettingsView() {
             </p>
           </div>
 
-          {/* Real Live Preference Search (signature Metrolist M3 feature) */}
+          {/* Real Live Preference Search (signature Audionix M3 feature) */}
           <div className="relative w-full sm:w-64">
             <SearchIcon className="w-4 h-4 opacity-50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
@@ -433,7 +441,7 @@ export function SettingsView() {
                   className={`inline-flex items-center gap-2 px-3.5 h-9 rounded-full text-[13px] font-semibold shrink-0 transition-all ${
                     active
                       ? 'bg-[var(--m3-primary)] text-[var(--m3-on-primary)]'
-                      : 'metro-surface text-neutral-700 dark:text-neutral-200 hover:brightness-110'
+                      : 'ax-surface text-neutral-700 dark:text-neutral-200 hover:brightness-110'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -454,7 +462,7 @@ export function SettingsView() {
           <h2 className="px-1 text-[12px] font-bold uppercase tracking-wider text-[var(--m3-primary)]">
             Appearance
           </h2>
-          <div className="rounded-[24px] metro-surface overflow-hidden divide-y divide-black/[0.06] dark:divide-white/[0.06]">
+          <div className="rounded-[24px] ax-surface overflow-hidden divide-y divide-black/[0.06] dark:divide-white/[0.06]">
             {/* Theme Mode */}
             <div className="px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3.5 min-w-0">
@@ -505,7 +513,7 @@ export function SettingsView() {
               </div>
             </div>
 
-            {/* App design: Neo Brutalism, Liquid Glass, GlassMorphism, NeuMorphism */}
+            {/* App design: Neo Brutalism, Crystal Glass, GlassMorphism, NeuMorphism */}
             <div className="px-4 py-3.5 flex flex-col gap-3">
               <div className="flex items-center gap-3.5 min-w-0">
                 <span
@@ -614,8 +622,8 @@ export function SettingsView() {
                 </div>
               </div>
               <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pl-0 sm:pl-[54px] pb-0.5">
-                {(Object.keys(METROLIST_ACCENT_PALETTES) as AccentPreset[]).map((key) => {
-                  const preset = METROLIST_ACCENT_PALETTES[key];
+                {(Object.keys(ACCENT_PALETTES) as AccentPreset[]).map((key) => {
+                  const preset = ACCENT_PALETTES[key];
                   const selected = settings.accentPreset === key;
                   return (
                     <button
@@ -966,7 +974,7 @@ export function SettingsView() {
       {/* 2. LYRICS ANIMATION & DISPLAY */}
       {showSection(
         'lyrics',
-        'lyrics animation apple braccato expressive simple none alignment left center right font size line spacing progressive blur neutral color tap seek auto scroll timing offset sync'
+        'lyrics animation smooth wave bounce plain none alignment left center right font size line spacing progressive blur neutral color tap seek auto scroll timing offset sync'
       ) && (
         <section data-testid="settings-lyrics-section" className="space-y-2.5">
           <h2 className="px-1 text-[12px] font-bold uppercase tracking-wider text-[var(--m3-primary)]">
@@ -983,7 +991,7 @@ export function SettingsView() {
             neutralColor={settings.lyricsNeutralColor}
           />
 
-          <div className="rounded-[24px] metro-surface overflow-hidden divide-y divide-black/[0.06] dark:divide-white/[0.06]">
+          <div className="rounded-[24px] ax-surface overflow-hidden divide-y divide-black/[0.06] dark:divide-white/[0.06]">
             {/* Lyrics Animation Style */}
             <div className="px-4 py-3.5 space-y-3">
               <div className="flex items-center gap-3.5">
@@ -1333,13 +1341,13 @@ export function SettingsView() {
       {/* 3. PLAYER & AUDIO */}
       {showSection(
         'player',
-        'player audio background playback dynamic island pip popout speed rate sleep timer radio automix hide video seek duration keep paused song change auto skip error'
+        'player audio background playback pop-out player pip popout speed rate sleep timer radio automix hide video seek duration keep paused song change auto skip error'
       ) && (
         <section className="space-y-2.5">
           <h2 className="px-1 text-[12px] font-bold uppercase tracking-wider text-[var(--m3-primary)]">
             Player & Audio
           </h2>
-          <div className="rounded-[24px] metro-surface overflow-hidden divide-y divide-black/[0.06] dark:divide-white/[0.06]">
+          <div className="rounded-[24px] ax-surface overflow-hidden divide-y divide-black/[0.06] dark:divide-white/[0.06]">
             {/* Background Audio Keep-Alive */}
             <PreferenceRow
               icon={Headphones}
@@ -1356,14 +1364,14 @@ export function SettingsView() {
               }
             />
 
-            {/* Auto Pop-Out Dynamic Island */}
+            {/* Auto Pop-Out Player */}
             <PreferenceRow
               icon={PictureInPicture2}
-              title="Auto Pop-Out Dynamic Island"
-              description="Automatically open floating Dynamic Island PiP when leaving tab"
+              title="Auto Pop-Out Player"
+              description="Automatically open floating Pop-out Player PiP when leaving tab"
               trailing={
                 <M3Switch
-                  label="Auto Pop-Out Dynamic Island"
+                  label="Auto Pop-Out Player"
                   checked={settings.autoPopoutIsland}
                   onChange={() =>
                     updateSettings({
@@ -1374,7 +1382,7 @@ export function SettingsView() {
               }
             />
 
-            {/* Live Launch Dynamic Island Action */}
+            {/* Live Launch Pop-out Player Action */}
             <div className="px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3.5 min-w-0">
                 <span
@@ -1389,7 +1397,7 @@ export function SettingsView() {
                 </span>
                 <div className="min-w-0">
                   <p className="text-[14.5px] font-semibold">
-                    Floating Dynamic Island Pro
+                    Floating Pop-out Player
                   </p>
                   <p className="text-[12.5px] opacity-60 truncate">
                     {popupMode !== 'off'
@@ -1414,7 +1422,7 @@ export function SettingsView() {
                 }`}
               >
                 <PictureInPicture2 className="w-3.5 h-3.5" />
-                {popupMode !== 'off' ? 'Dock Island' : 'Pop Out Island'}
+                {popupMode !== 'off' ? 'Dock Player' : 'Pop Out Player'}
               </button>
             </div>
 
@@ -1669,7 +1677,7 @@ export function SettingsView() {
           <h2 className="px-1 text-[12px] font-bold uppercase tracking-wider text-[var(--m3-primary)]">
             Content & Account
           </h2>
-          <div className="rounded-[24px] metro-surface overflow-hidden divide-y divide-black/[0.06] dark:divide-white/[0.06]">
+          <div className="rounded-[24px] ax-surface overflow-hidden divide-y divide-black/[0.06] dark:divide-white/[0.06]">
             {/* Content Region */}
             <div className="px-4 py-3.5 space-y-3">
               <div className="flex items-center gap-3.5">
@@ -1797,7 +1805,7 @@ export function SettingsView() {
           <h2 className="px-1 text-[12px] font-bold uppercase tracking-wider text-[var(--m3-primary)]">
             Storage & Backup
           </h2>
-          <div className="rounded-[24px] metro-surface overflow-hidden divide-y divide-black/[0.06] dark:divide-white/[0.06]">
+          <div className="rounded-[24px] ax-surface overflow-hidden divide-y divide-black/[0.06] dark:divide-white/[0.06]">
             {/* Live Local Library Footprint */}
             <div className="px-4 py-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
@@ -1954,7 +1962,7 @@ export function SettingsView() {
           <h2 className="px-1 text-[12px] font-bold uppercase tracking-wider text-[var(--m3-primary)]">
             Komunitas Developer
           </h2>
-          <div className="rounded-[24px] metro-surface overflow-hidden divide-y divide-black/[0.06] dark:divide-white/[0.06]">
+          <div className="rounded-[24px] ax-surface overflow-hidden divide-y divide-black/[0.06] dark:divide-white/[0.06]">
             {/* Saluran WhatsApp */}
             <a
               href="https://whatsapp.com/channel/0029Vb7vOOyLY6cyTRQF1M06"
@@ -2047,13 +2055,84 @@ export function SettingsView() {
         </section>
       )}
 
+      {/* DEVELOPER */}
+      {showSection(
+        'developer',
+        'developer creator pembuat tiktok youtube help bantuan customer service cs whatsapp version versi install pwa app'
+      ) && (
+        <section className="space-y-2.5">
+          <h2 className="px-1 text-[12px] font-bold uppercase tracking-wider text-[var(--m3-primary)]">
+            Developer
+          </h2>
+          <div className="rounded-[24px] ax-surface overflow-hidden divide-y divide-black/[0.06] dark:divide-white/[0.06]">
+            <PreferenceRow
+              icon={UserRound}
+              title="Creator"
+              description={APP_INFO.creator}
+            />
+            <PreferenceRow
+              icon={ExternalLink}
+              title="TikTok"
+              description={`${APP_INFO.tiktok.username} · ${APP_INFO.tiktok.tag}`}
+              onClick={() => window.open(APP_INFO.tiktok.url, '_blank', 'noopener,noreferrer')}
+              trailing={<ExternalLink className="w-4 h-4 opacity-50" />}
+            />
+            <PreferenceRow
+              icon={ExternalLink}
+              title="YouTube"
+              description={`${APP_INFO.youtube.username} · ${APP_INFO.youtube.tag}`}
+              onClick={() => window.open(APP_INFO.youtube.url, '_blank', 'noopener,noreferrer')}
+              trailing={<ExternalLink className="w-4 h-4 opacity-50" />}
+            />
+            <PreferenceRow
+              icon={MessageCircle}
+              title="Help (Customer Service)"
+              description={APP_INFO.support.display}
+              onClick={() => window.open(APP_INFO.support.url, '_blank', 'noopener,noreferrer')}
+              trailing={<ExternalLink className="w-4 h-4 opacity-50" />}
+            />
+            <PreferenceRow
+              icon={Smartphone}
+              title="Install App (PWA)"
+              description={
+                installed
+                  ? 'Audionix is installed on this device'
+                  : canInstall
+                    ? 'Add Audionix to your home screen'
+                    : 'Use your browser menu > Add to Home screen'
+              }
+              trailing={
+                canInstall && !installed ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void install().then((accepted) => {
+                        if (accepted) showToast('Audionix installed');
+                      });
+                    }}
+                    className="px-4 h-9 rounded-full text-[12.5px] font-semibold bg-[var(--m3-primary)] text-[var(--m3-on-primary)]"
+                  >
+                    Install
+                  </button>
+                ) : null
+              }
+            />
+            <PreferenceRow
+              icon={Info}
+              title="App Version"
+              description={`${APP_INFO.version} / ${APP_INFO.buildVersion}`}
+            />
+          </div>
+        </section>
+      )}
+
       {/* 6. ABOUT */}
-      {showSection('about', 'about audionix version ytmusic-api vercel') && (
+      {showSection('about', 'about audionix version ytmusic-api vercel creator') && (
         <section className="space-y-2.5">
           <h2 className="px-1 text-[12px] font-bold uppercase tracking-wider text-[var(--m3-primary)]">
             About
           </h2>
-          <div className="rounded-[24px] metro-surface p-4 flex items-center gap-3.5">
+          <div className="rounded-[24px] ax-surface p-4 flex items-center gap-3.5">
             <span
               className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"
               style={{
@@ -2067,7 +2146,10 @@ export function SettingsView() {
             <div className="min-w-0 flex-1">
               <p className="text-[15px] font-bold">Audionix Music Client</p>
               <p className="text-[12.5px] opacity-65 mt-0.5 leading-relaxed">
-                Powered by ytmusic-api · Audionix recommendation & queue engine · Dynamic Island Pro background player
+                Powered by ytmusic-api · Audionix recommendation & queue engine · Pop-out Player background player
+              </p>
+              <p className="text-[10.5px] opacity-35 mt-1.5 tracking-wide select-none">
+                © {new Date().getFullYear()} {APP_INFO.creator} · v{APP_INFO.buildVersion}
               </p>
             </div>
           </div>
