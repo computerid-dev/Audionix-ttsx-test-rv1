@@ -206,11 +206,11 @@ export function LyricsShareModal({ open, onClose }: LyricsShareModalProps) {
 
       // Top metadata header
       ctx.fillStyle = activeTheme.textColor;
-      ctx.font = '700 42px system-ui, -apple-system, sans-serif';
+      ctx.font = '700 42px system-ui, sans-serif';
       ctx.fillText(currentTrack.title.slice(0, 34), pad, pad + 44);
 
       ctx.fillStyle = activeTheme.mutedColor;
-      ctx.font = '500 30px system-ui, -apple-system, sans-serif';
+      ctx.font = '500 30px system-ui, sans-serif';
       ctx.fillText(currentTrack.artist.slice(0, 42), pad, pad + 90);
 
       // Hairline divider
@@ -226,7 +226,7 @@ export function LyricsShareModal({ open, onClose }: LyricsShareModalProps) {
       ctx.fillStyle = activeTheme.textColor;
       const fontSize = chosenLines.length >= 4 ? 52 : 60;
       const lineHeight = Math.round(fontSize * 1.32);
-      ctx.font = `700 ${fontSize}px system-ui, -apple-system, sans-serif`;
+      ctx.font = `700 ${fontSize}px system-ui, sans-serif`;
 
       const renderedBlocks: string[] = [];
       for (const rawLine of chosenLines) {
@@ -257,7 +257,7 @@ export function LyricsShareModal({ open, onClose }: LyricsShareModalProps) {
 
       // Clean Audionix signature footer
       ctx.fillStyle = activeTheme.mutedColor;
-      ctx.font = '600 28px system-ui, -apple-system, sans-serif';
+      ctx.font = '600 28px system-ui, sans-serif';
       ctx.fillText('Audionix', pad, canvas.height - pad);
 
       const dataUrl = canvas.toDataURL('image/png');
@@ -413,7 +413,7 @@ export function LyricsShareModal({ open, onClose }: LyricsShareModalProps) {
                   <button
                     type="button"
                     onClick={() => void handleCopyQuote()}
-                    className="h-11 px-4 rounded-full metro-surface text-xs font-semibold text-slate-800 dark:text-white flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
+                    className="h-11 px-4 rounded-full ax-surface text-xs font-semibold text-slate-800 dark:text-white flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
                   >
                     {copied ? (
                       <>
@@ -476,7 +476,7 @@ export function LyricsShareModal({ open, onClose }: LyricsShareModalProps) {
                             'h-9 px-3.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap shrink-0',
                             active
                               ? 'bg-[var(--m3-primary)] text-[var(--m3-on-primary)]'
-                              : 'metro-surface text-slate-700 dark:text-slate-200'
+                              : 'ax-surface text-slate-700 dark:text-slate-200'
                           )}
                         >
                           {opt.label}
