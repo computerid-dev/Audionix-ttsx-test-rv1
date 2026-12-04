@@ -29,13 +29,13 @@ import {
   searchLocalLibrary,
   sortTracksList,
   type TrackSortMode,
-} from '@/lib/metrolist/statsEngine';
+} from '@/lib/core/statsEngine';
 import type {
   AlbumSummary,
   ArtistSummary,
   PlaylistSummary,
   Track,
-} from '@/lib/metrolist/types';
+} from '@/lib/core/types';
 import { cn } from '@/lib/utils';
 
 function formatDuration(seconds: number | null): string {
@@ -428,7 +428,7 @@ export function SearchView() {
             <button
               type="button"
               onClick={() => void startRadio(topTrack)}
-              className="h-11 px-4 rounded-full metro-surface text-xs font-semibold text-slate-800 dark:text-white inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="h-11 px-4 rounded-full ax-surface text-xs font-semibold text-slate-800 dark:text-white inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
             >
               <Radio className="w-4 h-4 text-[var(--m3-primary)]" />
               <span>Radio</span>
@@ -542,7 +542,7 @@ export function SearchView() {
 
           {((scope === 'online' && submittedQuery) ||
             (scope === 'local' && query.trim().length > 0)) && (
-            <div className="inline-flex items-center gap-1.5 px-3 h-9 rounded-full metro-surface">
+            <div className="inline-flex items-center gap-1.5 px-3 h-9 rounded-full ax-surface">
               <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
               <select
                 aria-label="Sort search results"
@@ -612,7 +612,7 @@ export function SearchView() {
       {scope === 'local' && (
         <div className="space-y-6">
           {showLocalEmptyPrompt ? (
-            <div className="rounded-[28px] metro-surface p-8 text-center space-y-2">
+            <div className="rounded-[28px] ax-surface p-8 text-center space-y-2">
               <FolderSearch className="w-8 h-8 mx-auto text-[var(--m3-primary)] opacity-80" />
               <p className="text-base font-bold text-slate-950 dark:text-white">
                 Instant Local Library Search
@@ -622,7 +622,7 @@ export function SearchView() {
               </p>
             </div>
           ) : sortedLocalTracks.length === 0 && localResults.playlists.length === 0 ? (
-            <div className="rounded-[28px] metro-surface p-8 text-center space-y-1.5">
+            <div className="rounded-[28px] ax-surface p-8 text-center space-y-1.5">
               <p className="text-sm font-semibold text-slate-900 dark:text-white">
                 No local matches for &ldquo;{query.trim()}&rdquo;
               </p>
@@ -648,7 +648,7 @@ export function SearchView() {
                         onClick={() =>
                           openDetail({ kind: 'user-playlist', id: pl.id })
                         }
-                        className="p-3.5 rounded-2xl metro-surface hover:bg-[var(--m3-surface-high)] flex items-center gap-3 text-left transition-colors"
+                        className="p-3.5 rounded-2xl ax-surface hover:bg-[var(--m3-surface-high)] flex items-center gap-3 text-left transition-colors"
                       >
                         <ArtworkImage
                           src={pl.coverUrl || pl.tracks[0]?.thumbnail || ''}
@@ -679,7 +679,7 @@ export function SearchView() {
                   <h2 className="text-[16px] font-bold tracking-tight">
                     Library Tracks ({sortedLocalTracks.length})
                   </h2>
-                  <div className="rounded-[28px] metro-surface divide-y divide-black/5 dark:divide-white/[0.06]">
+                  <div className="rounded-[28px] ax-surface divide-y divide-black/5 dark:divide-white/[0.06]">
                     {sortedLocalTracks.map((track) => {
                       const active = currentTrack?.videoId === track.videoId;
                       return (
@@ -776,7 +776,7 @@ export function SearchView() {
 
           {/* Secondary Expressive Asymmetric Moods & Recent Searches */}
           <aside className="lg:col-span-4 space-y-5 lg:pt-11">
-            <section className="rounded-[26px] metro-surface p-4 space-y-3">
+            <section className="rounded-[26px] ax-surface p-4 space-y-3">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[var(--m3-primary)]" />
                 <h2 className="text-[14px] font-bold tracking-tight">
@@ -813,7 +813,7 @@ export function SearchView() {
             </section>
 
             {searchHistory.length > 0 && (
-              <section className="rounded-[26px] metro-surface p-4 space-y-3">
+              <section className="rounded-[26px] ax-surface p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <h2 className="text-[14px] font-bold tracking-tight">
                     Recent Searches
@@ -851,7 +851,7 @@ export function SearchView() {
 
       {/* Error */}
       {scope === 'online' && error && !loading && (
-        <div className="rounded-2xl metro-surface p-4 text-[13.5px] text-rose-500">
+        <div className="rounded-2xl ax-surface p-4 text-[13.5px] text-rose-500">
           {error}
         </div>
       )}
@@ -888,7 +888,7 @@ export function SearchView() {
                         thumbnail: artist.thumbnail,
                       })
                     }
-                    className="p-3 rounded-2xl metro-surface hover:brightness-105 transition-all text-center flex flex-col items-center gap-2.5"
+                    className="p-3 rounded-2xl ax-surface hover:brightness-105 transition-all text-center flex flex-col items-center gap-2.5"
                   >
                     <ArtworkImage
                       src={artist.thumbnail}
@@ -918,7 +918,7 @@ export function SearchView() {
                         thumbnail: album.thumbnail,
                       })
                     }
-                    className="p-2.5 rounded-2xl metro-surface hover:brightness-105 transition-all text-left group"
+                    className="p-2.5 rounded-2xl ax-surface hover:brightness-105 transition-all text-left group"
                   >
                     <ArtworkImage
                       src={album.thumbnail}
@@ -948,7 +948,7 @@ export function SearchView() {
                         thumbnail: pl.thumbnail,
                       })
                     }
-                    className="p-2.5 rounded-2xl metro-surface hover:brightness-105 transition-all text-left group"
+                    className="p-2.5 rounded-2xl ax-surface hover:brightness-105 transition-all text-left group"
                   >
                     <ArtworkImage
                       src={pl.thumbnail}
@@ -986,7 +986,7 @@ export function SearchView() {
                   Play All
                 </button>
               </div>
-              <div className="rounded-[28px] metro-surface divide-y divide-black/5 dark:divide-white/[0.06]">
+              <div className="rounded-[28px] ax-surface divide-y divide-black/5 dark:divide-white/[0.06]">
                 {sortedOnlineTracks.map((track, idx) => {
                   const active = currentTrack?.videoId === track.videoId;
                   return (
@@ -1064,7 +1064,7 @@ export function SearchView() {
             results.albums.length === 0 &&
             results.artists.length === 0 &&
             results.playlists.length === 0 && (
-              <div className="rounded-3xl metro-surface p-10 text-center space-y-2">
+              <div className="rounded-3xl ax-surface p-10 text-center space-y-2">
                 <p className="text-[15px] font-semibold">
                   No results found for &ldquo;{submittedQuery}&rdquo;
                 </p>
