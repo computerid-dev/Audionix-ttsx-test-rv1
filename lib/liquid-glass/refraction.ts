@@ -1,7 +1,6 @@
 /**
- * Physics-based Liquid Glass optical refraction & specular highlight generator.
+ * Physics-based Crystal Glass optical refraction & specular highlight generator.
  * Implements the Snell–Descartes Law + SVG feDisplacementMap architecture from:
- * https://kube.io/blog/liquid-glass-css-svg/
  *
  * Pure TypeScript with zero DOM dependencies so all optics & pixel maps are
  * deterministic and unit-testable in Node.
@@ -40,7 +39,6 @@ export const LIQUID_GLASS_PRESETS: Record<
   LiquidGlassPresetName,
   LiquidGlassOpticalPreset
 > = {
-  // Matches kube.io Music Player / Searchbar thick sculpted Convex Squircle glass wall
   pill: {
     name: 'pill',
     surface: 'convex-squircle',
@@ -66,7 +64,6 @@ export const LIQUID_GLASS_PRESETS: Record<
     specularSaturation: 10.0,
     lightAngleDeg: -58,
   },
-  // Interactive draggable magnifying droplet (kube.io Slider / Magnifying Glass lip profile)
   droplet: {
     name: 'droplet',
     surface: 'lip',
@@ -101,7 +98,7 @@ export function evaluateSurfaceHeight(
   const x = clamp(rawX, 0, 1);
   switch (surface) {
     case 'convex-squircle': {
-      // Apple Liquid Glass signature profile: y = (1 - (1 - x)^4)^(1/4)
+      // Signature profile: y = (1 - (1 - x)^4)^(1/4)
       const inv = 1 - x;
       const inner = Math.max(0, 1 - inv * inv * inv * inv);
       return Math.pow(inner, 0.25);
@@ -116,7 +113,6 @@ export function evaluateSurfaceHeight(
       return 1 - Math.sqrt(Math.max(0, 1 - x * x));
     }
     case 'lip': {
-      // Smootherstep blend between convex outer rim and subtle concave dip (kube.io slider/switch)
       const inv = 1 - x;
       const convex = Math.pow(Math.max(0, 1 - inv * inv * inv * inv), 0.25);
       const concave = 1 - Math.sqrt(Math.max(0, 1 - x * x));
@@ -373,7 +369,6 @@ export function generateDisplacementPixels(params: {
 
 /**
  * Generates the RGBA directional specular rim highlight map for SVG `<feImage>`:
- * Follows kube.io's directional rim highlight model — brightness peaks along the
  * curved bezel edges aligned with `lightAngleDeg` (upper-left) plus a subtle
  * opposing bounce rim (lower-right), fading cleanly to alpha = 0 in the flat center.
  */
