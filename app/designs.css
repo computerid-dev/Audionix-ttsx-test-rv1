@@ -2,7 +2,7 @@
  * Audionix design system
  * ----------------------------------------------------------------------------
  * The active design is stored on <html data-design="...">; MusicProvider keeps it
- * in sync with Settings > App Design. Surface colors come from lib/metrolist/theme.ts
+ * in sync with Settings > App Design. Surface colors come from lib/core/theme.ts
  * (inline --m3-* variables). This file only controls geometry: borders, radius,
  * shadows, blur and typography weight.
  *
@@ -73,7 +73,7 @@ html[data-design="neo-brutalism"] :is(h1, h2, h3, h4, .font-display) {
   letter-spacing: -0.01em;
 }
 
-html[data-design="neo-brutalism"] :is(.metro-surface, .metro-surface-high, .liquid-glass, .liquid-glass-elevated) {
+html[data-design="neo-brutalism"] :is(.ax-surface, .ax-surface-high, .liquid-glass, .liquid-glass-elevated) {
   background-color: var(--m3-surface);
   background-image: none;
   border: var(--ds-border);
@@ -82,7 +82,7 @@ html[data-design="neo-brutalism"] :is(.metro-surface, .metro-surface-high, .liqu
   -webkit-backdrop-filter: none;
 }
 
-html[data-design="neo-brutalism"] .metro-surface-high {
+html[data-design="neo-brutalism"] .ax-surface-high {
   background-color: var(--m3-surface-high);
 }
 
@@ -137,7 +137,7 @@ html[data-design="glassmorphism"] {
 }
 
 html[data-design="glassmorphism"].dark {
-  background: linear-gradient(135deg, #0a1020 0%, #17163a 52%, #0b2230 100%) fixed;
+  background: linear-gradient(135deg, #03050a 0%, #0c0b20 52%, #040f16 100%) fixed;
 }
 
 html[data-design="glassmorphism"].dark.pure-black {
@@ -149,7 +149,7 @@ html[data-design="glassmorphism"] .bg-\[var\(--m3-bg\)\] {
   background-color: transparent;
 }
 
-html[data-design="glassmorphism"] :is(.metro-surface, .metro-surface-high, .liquid-glass, .liquid-glass-elevated) {
+html[data-design="glassmorphism"] :is(.ax-surface, .ax-surface-high, .liquid-glass, .liquid-glass-elevated) {
   background-color: var(--m3-surface);
   background-image: none;
   border: 1px solid var(--m3-border);
@@ -160,7 +160,7 @@ html[data-design="glassmorphism"] :is(.metro-surface, .metro-surface-high, .liqu
   -webkit-backdrop-filter: var(--ds-blur);
 }
 
-html[data-design="glassmorphism"] .metro-surface-high {
+html[data-design="glassmorphism"] .ax-surface-high {
   background-color: var(--m3-surface-high);
 }
 
@@ -187,7 +187,7 @@ html[data-design="glassmorphism"] .skeleton-block {
   html[data-design="glassmorphism"] {
     --ds-blur: none;
   }
-  html[data-design="glassmorphism"] :is(.metro-surface, .liquid-glass, .liquid-glass-elevated) {
+  html[data-design="glassmorphism"] :is(.ax-surface, .liquid-glass, .liquid-glass-elevated) {
     background-color: var(--m3-surface-high);
   }
 }
@@ -213,16 +213,16 @@ html[data-design="neumorphism"] {
 }
 
 html[data-design="neumorphism"].dark {
-  --nm-light: #2d323d;
-  --nm-dark: #14161b;
+  --nm-light: #1f2229;
+  --nm-dark: #0a0b0e;
 }
 
 html[data-design="neumorphism"].dark.pure-black {
-  --nm-light: #1b1c22;
-  --nm-dark: #040405;
+  --nm-light: #15161a;
+  --nm-dark: #030304;
 }
 
-html[data-design="neumorphism"] :is(.metro-surface, .liquid-glass, .liquid-glass-elevated) {
+html[data-design="neumorphism"] :is(.ax-surface, .liquid-glass, .liquid-glass-elevated) {
   background-color: var(--m3-surface);
   background-image: none;
   border: none;
@@ -232,7 +232,7 @@ html[data-design="neumorphism"] :is(.metro-surface, .liquid-glass, .liquid-glass
 }
 
 /* "High" surfaces read as pressed-in wells */
-html[data-design="neumorphism"] .metro-surface-high {
+html[data-design="neumorphism"] .ax-surface-high {
   background-color: var(--m3-surface-high);
   border: none;
   box-shadow: var(--nm-inset);
@@ -256,5 +256,78 @@ html[data-design="neumorphism"] :is(input, textarea, select) {
 
 html[data-design="neumorphism"] .skeleton-block {
   background-color: var(--m3-surface-high);
+  box-shadow: var(--nm-inset);
+}
+
+/* ------------------------------------------------------------------ */
+/* Pop-out player (floating pill, Document PiP window)                 */
+/* Always dark so its white text stays readable; geometry follows design */
+/* ------------------------------------------------------------------ */
+
+html[data-design="neo-brutalism"] .popout-surface {
+  background: #111111;
+  border: 3px solid #f2f0ea;
+  border-radius: 8px;
+  box-shadow: 5px 5px 0 0 #f2f0ea;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-design="glassmorphism"] .popout-surface {
+  background: rgba(16, 23, 43, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+html[data-design="neumorphism"] .popout-surface {
+  background: #22262e;
+  border: none;
+  border-radius: 18px;
+  box-shadow: 6px 6px 14px #0c0d10, -5px -5px 12px #2e333d;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Desktop navigation bar: a different structure per design           */
+/* ------------------------------------------------------------------ */
+
+/* Neo Brutalism: edge-to-edge bar fixed to the top, blocky active tab */
+html[data-design="neo-brutalism"] header[aria-label="Primary navigation"] {
+  top: 0;
+  margin: 0;
+  border-radius: 0;
+  border-width: 0 0 3px 0;
+  box-shadow: none;
+}
+
+html[data-design="neo-brutalism"] header[aria-label="Primary navigation"] nav button {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 12.5px;
+  border: 2px solid transparent;
+}
+
+html[data-design="neo-brutalism"] header[aria-label="Primary navigation"] [aria-current="page"] {
+  border-color: var(--m3-border);
+  box-shadow: 2px 2px 0 0 var(--m3-border);
+}
+
+/* GlassMorphism: compact floating bar centered over the content */
+html[data-design="glassmorphism"] header[aria-label="Primary navigation"] {
+  max-width: 880px;
+  margin-inline: auto;
+  width: calc(100% - 2rem);
+}
+
+/* NeuMorphism: raised bar, the active tab is pressed in */
+html[data-design="neumorphism"] header[aria-label="Primary navigation"] {
+  box-shadow: var(--nm-raised);
+}
+
+html[data-design="neumorphism"] header[aria-label="Primary navigation"] [aria-current="page"] {
+  background-color: var(--m3-surface);
   box-shadow: var(--nm-inset);
 }
