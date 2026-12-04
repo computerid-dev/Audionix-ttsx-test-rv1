@@ -17,8 +17,8 @@ import {
   clampEqBand,
   EQ_BAND_LABELS,
   EQUALIZER_PRESETS,
-} from '@/lib/metrolist/statsEngine';
-import type { EqualizerPreset } from '@/lib/metrolist/types';
+} from '@/lib/core/statsEngine';
+import type { EqualizerPreset } from '@/lib/core/types';
 import { cn } from '@/lib/utils';
 
 const PRESET_KEYS = Object.keys(EQUALIZER_PRESETS) as Array<
